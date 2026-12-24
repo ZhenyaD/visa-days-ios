@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "passport": "UA",
+  "passportName": "Ukrainian passport for travel abroad (biometric)",
+  "lastUpdated": "2026-12-24",
+  "areas": [
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan",
+      "countryCodes": [
+        "AF"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "aruba",
+      "name": "Aruba",
+      "countryCodes": [
+        "AW"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180, an unofficial source lists 30 days per stay. The shorter limit is used here.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "bahamas",
+      "name": "Bahamas",
+      "countryCodes": [
+        "BS"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain",
+      "countryCodes": [
+        "BH"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 14,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "bangladesh",
+      "name": "Bangladesh",
+      "countryCodes": [
+        "BD"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "benin",
+      "name": "Benin",
+      "countryCodes": [
+        "BJ"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "bhutan",
+      "name": "Bhutan",
+      "countryCodes": [
+        "BT"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "botswana",
+      "name": "Botswana",
+      "countryCodes": [
+        "BW"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "countryCodes": [
+        "BR"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "burundi",
+      "name": "Burundi",
+      "countryCodes": [
+        "BI"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "cambodia",
+      "name": "Cambodia",
+      "countryCodes": [
+        "KH"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "cape-verde",
+      "name": "Cape Verde",
+      "countryCodes": [
+        "CV"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "chad",
+      "name": "Chad",
+      "countryCodes": [
+        "TD"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "comoros",
+      "name": "Comoros",
+      "countryCodes": [
+        "KM"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 45,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "cook-islands",
+      "name": "Cook Islands",
+      "countryCodes": [
+        "CK"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 31,
+      "windowDays": null,
+      "condition": "Not on the foreign ministry page. The limit comes from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "cote-d-ivoire",
+      "name": "Côte d'Ivoire",
+      "countryCodes": [
+        "CI"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "countryCodes": [
+        "CU"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists visa-free entry for medical treatment only. The e-visa and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "curacao",
+      "name": "Curaçao",
+      "countryCodes": [
+        "CW"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180, an unofficial source lists 30 days per stay. The shorter limit is used here.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "dr-congo",
+      "name": "DR Congo",
+      "countryCodes": [
+        "CD"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 7,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "djibouti",
+      "name": "Djibouti",
+      "countryCodes": [
+        "DJ"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia",
+      "countryCodes": [
+        "ET"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "faroe-islands",
+      "name": "Faroe Islands",
+      "countryCodes": [
+        "FO"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Not on the foreign ministry page. The limit comes from an unofficial source. It lists 90 days without a window, so 90 in 180 is an assumption.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "gabon",
+      "name": "Gabon",
+      "countryCodes": [
+        "GA"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "georgia",
+      "name": "Georgia",
+      "countryCodes": [
+        "GE"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180. Georgian news reports a 2025 government decree allowing 1 year. The shorter limit is used here.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "countryCodes": [
+        "GH"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "greenland",
+      "name": "Greenland",
+      "countryCodes": [
+        "GL"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Not on the foreign ministry page. The limit comes from an unofficial source. It lists 90 days without a window, so 90 in 180 is an assumption.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "guinea",
+      "name": "Guinea",
+      "countryCodes": [
+        "GN"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq",
+      "countryCodes": [
+        "IQ"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "israel",
+      "name": "Israel",
+      "countryCodes": [
+        "IL"
+      ],
+      "entryType": "online_authorisation",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "jordan",
+      "name": "Jordan",
+      "countryCodes": [
+        "JO"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "kenya",
+      "name": "Kenya",
+      "countryCodes": [
+        "KE"
+      ],
+      "entryType": "online_authorisation",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "The immigration officer sets the length of stay on entry.",
+      "sourceUrl": "https://kenyaembassybangkok.mfa.go.ke/node/21",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "kiribati",
+      "name": "Kiribati",
+      "countryCodes": [
+        "KI"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an easier entry. The easier entry and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "kyrgyzstan",
+      "name": "Kyrgyzstan",
+      "countryCodes": [
+        "KG"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "laos",
+      "name": "Laos",
+      "countryCodes": [
+        "LA"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "libya",
+      "name": "Libya",
+      "countryCodes": [
+        "LY"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar",
+      "countryCodes": [
+        "MG"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 60,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "malawi",
+      "name": "Malawi",
+      "countryCodes": [
+        "MW"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "mauritania",
+      "name": "Mauritania",
+      "countryCodes": [
+        "MR"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "countryCodes": [
+        "MM"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 28,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "nicaragua",
+      "name": "Nicaragua",
+      "countryCodes": [
+        "NI"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Sources disagree. Ukraine's foreign ministry lists it as visa-free for tourism, an unofficial source says an e-visa is needed.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria",
+      "countryCodes": [
+        "NG"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "pakistan",
+      "name": "Pakistan",
+      "countryCodes": [
+        "PK"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "palau",
+      "name": "Palau",
+      "countryCodes": [
+        "PW"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "papua-new-guinea",
+      "name": "Papua New Guinea",
+      "countryCodes": [
+        "PG"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 60,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "samoa",
+      "name": "Samoa",
+      "countryCodes": [
+        "WS"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "sierra-leone",
+      "name": "Sierra Leone",
+      "countryCodes": [
+        "SL"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "solomon-islands",
+      "name": "Solomon Islands",
+      "countryCodes": [
+        "SB"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia",
+      "countryCodes": [
+        "SO"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "south-africa",
+      "name": "South Africa",
+      "countryCodes": [
+        "ZA"
+      ],
+      "entryType": "online_authorisation",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Announced by Ukraine's foreign minister in September 2026, but the ministry's own page still lists a visa.",
+      "sourceUrl": "https://en.interfax.com.ua/news/general/1200898.html",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "south-sudan",
+      "name": "South Sudan",
+      "countryCodes": [
+        "SS"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "suriname",
+      "name": "Suriname",
+      "countryCodes": [
+        "SR"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an easier entry. The easier entry and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "syria",
+      "name": "Syria",
+      "countryCodes": [
+        "SY"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 15,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an easier entry. The easier entry and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "tanzania",
+      "name": "Tanzania",
+      "countryCodes": [
+        "TZ"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Ukraine's foreign ministry lists a visa and does not mention an online option. The online option and days come from an unofficial source.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "timor-leste",
+      "name": "Timor-Leste",
+      "countryCodes": [
+        "TL"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "togo",
+      "name": "Togo",
+      "countryCodes": [
+        "TG"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 15,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "tonga",
+      "name": "Tonga",
+      "countryCodes": [
+        "TO"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 31,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "tuvalu",
+      "name": "Tuvalu",
+      "countryCodes": [
+        "TV"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "uganda",
+      "name": "Uganda",
+      "countryCodes": [
+        "UG"
+      ],
+      "entryType": "e_visa",
+      "ruleType": "per_entry",
+      "daysAllowed": 90,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "zambia",
+      "name": "Zambia",
+      "countryCodes": [
+        "ZM"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 365,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source. The same source says no visa is needed.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "zimbabwe",
+      "name": "Zimbabwe",
+      "countryCodes": [
+        "ZW"
+      ],
+      "entryType": "visa_on_arrival",
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
+      "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    }
+  ],
+  "noLimitFound": [
+    {
+      "name": "Bolivia",
+      "countryCode": "BO",
+      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
+    },
+    {
+      "name": "Guinea-Bissau",
+      "countryCode": "GW",
+      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
+    },
+    {
+      "name": "Lesotho",
+      "countryCode": "LS",
+      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
+    },
+    {
+      "name": "New Zealand",
+      "countryCode": "NZ",
+      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "countryCode": "ST",
+      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
+    },
+    {
+      "name": "Singapore",
+      "countryCode": "SG",
+      "reason": "E-visa exists, but it may need a local sponsor or travel agent. No day limit was found."
+    },
+    {
+      "name": "Angola",
+      "countryCode": "AO",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Australia",
+      "countryCode": "AU",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Burkina Faso",
+      "countryCode": "BF",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Cameroon",
+      "countryCode": "CM",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Equatorial Guinea",
+      "countryCode": "GQ",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Guyana",
+      "countryCode": "GY",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Liberia",
+      "countryCode": "LR",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Philippines",
+      "countryCode": "PH",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "countryCode": "TT",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Turkmenistan",
+      "countryCode": "TM",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    },
+    {
+      "name": "Venezuela",
+      "countryCode": "VE",
+      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
+    }
+  ]
+}

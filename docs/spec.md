@@ -43,7 +43,7 @@ Then display the selected country in the tracker with:
 - country/area name (area example: Schengen - multiple countries, one visa area)
 - country/area flag
 - current country/area highlighted and displayed at the top
-- limit type (90 in 180 days or 30 per entry)
+- limit type: a number of days within a period (e.g. 90 in 180 days) or a number of days per entry (e.g. 30 per entry). Both numbers come from the list and can be different for each country/area
 - number of visa-free days allowed
 - number of visa-free days used
 - number of visa-free days left (for the current country/area: days left after today; for the others: how many days in a row the user could stay if they entered today)
@@ -57,7 +57,8 @@ And multiple countries can be added (no limit)
 And the app checks the user's location once a day to determine the current country and updates the number of days left (if location hasn't been activated, then display "Turn on location for automatic counting" so that the user is aware)  
 And the app uses the list to determine available visa-free days - the list will be created by an AI agent based on reliable sources (government or embassy websites) and updated monthly for the Ukrainian passport only  
 And the user sees that all visa-free days apply only to the Ukrainian passport  
-And the user sees what each area in the list holds: days allowed, rule type (90 in 180 or per entry), official source link, "last checked" date and any extra condition from the official source (e.g. a limit on the number of entries per year). If an update fails, the app keeps using the last saved list.
+And the list holds only countries/areas whose limit is confirmed by an official source (government or embassy website)  
+And the user sees what each area in the list holds: days allowed, rule type (days within a period or days per entry), official source link, "last checked" date and any extra condition from the official source (e.g. a limit on the number of entries per year). If an update fails, the app keeps using the last saved list.
 
 ### AC 2 - Remove a country
 
@@ -92,6 +93,15 @@ When the actual location differs from a planned trip
 Then the actual location is used and visa-free days are recalculated on the dashboard and in future trips  
 And if the location was not detected for some days, and the country/area is the same before and after the gap, the missed days are counted in that country/area  
 And if the country/area is different before and after the gap, the missed days are not counted until the user adds them as a past trip
+
+### AC 6 - Current country is not in the list
+
+Given the user has allowed location access  
+When the user's current country is not in the list of visa-free countries/areas  
+Then display the country name and the message "No confirmed visa-free limit for this country. Check the official rules."  
+And no number of days, progress bar or "must leave by" date is displayed for this country, and no notifications are sent about it  
+And the days spent there are not counted in any country/area  
+And the countries/areas the user tracks are still displayed and recalculated as usual
 
 ---
 
@@ -139,18 +149,20 @@ And the user decides whether to edit or delete it
 
 # Counting rules and examples
 
-## Rule 1 - 90 in 180 days (e.g. Schengen)
+## Rule 1 - Days within a period (e.g. 90 in 180 days for Schengen)
 
-On every day of a stay, count back 180 days including that day. The total number of days spent in the area must not exceed 90.
+On every day of a stay, count back the length of the period (180 days for Schengen) including that day. The total number of days spent in the area must not exceed the days allowed (90 for Schengen).
+
+The days allowed and the length of the period come from the list, e.g. 30 in 60 days for Bosnia and Herzegovina.
 
 **Example:**
 - The user stays in Schengen from 01 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
 - On 01 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
 - 30 Jun 2027 is the earliest date to return. From this date the user can stay for 90 days in a row, until 27 Sep 2027, because each new day replaces an old one that drops out of the 180-day period.
 
-## Rule 2 - 30 per entry (e.g. Thailand)
+## Rule 2 - Days per entry (e.g. 30 per entry for Thailand)
 
-Each new entry starts a new 30-day count. Previous stays do not reduce it, unless the official source sets an extra condition. The condition is stored in the list and displayed to the user as information. The app does not block trips because of it.
+Each new entry starts a new count of the days allowed. The number comes from the list, e.g. 14 for Hong Kong or 90 for Chile. Previous stays do not reduce it, unless the official source sets an extra condition. The condition is stored in the list and displayed to the user as information. The app does not block trips because of it.
 
 **Example:**
 - The user enters Thailand on 01 Mar 2027. "Must leave by" is 30 Mar 2027.
