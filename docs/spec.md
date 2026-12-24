@@ -26,8 +26,10 @@ iOS
 - Delete future trips.
 
 **Permissions the app will require:**
-- User location
-- Push notifications
+- User location: the permission message explains that it is needed to count visa-free days automatically
+- Push notifications: if the user refused them, they can turn them on later in iPhone Settings
+
+The app is empty after installation: no countries and no trips. The user allows location, adds countries and adds past trips to see the actual number of days.
 
 ---
 
@@ -76,7 +78,7 @@ Then the number of days used is calculated from the dates
 And visa-free days are recalculated on the dashboard and in future trips  
 And past trips are placed at the bottom of the dashboard, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And the app explains that past trips are optional, but that days already spent in the current country before installing the app must be added too, otherwise the number of days left is too high
+And adding past trips, including days already spent in the current country, is the user's responsibility. The text on the past trips card explains this. The app does not ask separately and does not block anything
 
 ### AC 4 - Push notifications
 
@@ -98,6 +100,7 @@ Then the actual location is used and visa-free days are recalculated on the dash
 And if the location was not detected for some days, and the country/area is the same before and after the gap, the missed days are counted in that country/area  
 And if the country/area is different before and after the gap, the missed days are not counted until the user adds them as a past trip  
 And if the user turns location off later, the last known country/area stays at the top, marked "Last known"  
+And "Turn on location for automatic counting" is displayed while location is off. Its button shows the iOS permission prompt if the user has not answered it yet, otherwise it opens the app's page in iPhone Settings  
 And if the user has never allowed location, no current country is displayed, all tracked countries/areas are displayed as countries the user is not in, and past and future trips work as usual
 
 ### AC 6 - Current country is not in the list
