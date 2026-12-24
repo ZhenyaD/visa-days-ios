@@ -1,0 +1,32 @@
+# Visa Days
+
+An iOS app that counts the visa-free days left in each country or area and helps plan future trips. It is made for digital nomads travelling with a Ukrainian passport.
+
+**Status:** specification done, design is next.
+
+## What version 1 does
+
+- **Dashboard:** days used, days left and the "must leave by" date for each area you add.
+- **Future trips:** plan ahead and see whether each trip fits the limit.
+- **Automatic counting:** the app uses your location to update the days.
+- **Notifications:** reminders at 14, 7 and 0 days left.
+
+The full requirements, counting rules and worked examples are in the [product spec](docs/spec.md).
+
+## Roadmap
+
+- [x] Product spec
+- [ ] Design in Claude Design
+- [ ] App build in SwiftUI with Claude Code
+- [ ] Testing on a real iPhone
+- [ ] TestFlight
+- [ ] App Store
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `docs/spec.md` | Product requirements, acceptance criteria and counting rules |
+| `CLAUDE.md` | Project rules for Claude Code |
+
+The app is a planning aid, not legal advice. Always check the official source before you travel.

@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+
+# Signing and secrets
+*.p8
+*.p12
+*.mobileprovision
+.env
+Secrets.xcconfig
+
+# Obsidian
+.obsidian/
