@@ -76,7 +76,7 @@ extension Trip {
         let startYear = from.components.year, endYear = to.components.year
         let start = startYear == endYear ? from.shortText : "\(from.shortText) \(startYear)"
         // With large text the range may take two rows, but a date itself never breaks.
-        return [start, "–\u{A0}\(to.shortText) \(endYear)"]
+        return ["\(start) –", "\(to.shortText) \(endYear)"]
             .map { $0.replacingOccurrences(of: " ", with: "\u{A0}") }
             .joined(separator: " ")
     }
