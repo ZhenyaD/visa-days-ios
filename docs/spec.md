@@ -18,12 +18,17 @@ iOS
 - View the current number of visa-free days in selected countries.
 - Add countries to the list.
 - Remove countries from the list.
-- Add, edit and delete past trips to correct the current number of visa-free days left (low priority, usually done once after installing the app).
 
 2. Future trips:
 - Create future trips to view future visa-free days.
 - Edit future trips.
 - Delete future trips.
+
+3. Past trips:
+- Add, edit and delete past trips to correct the current number of visa-free days left (low priority, usually done once after installing the app).
+
+**Navigation:**  
+Three pages: Countries (the dashboard), Trips (future trips) and Past trips. The bar at the bottom shows an icon for each page without text, and the page title says where the user is. The plus button next to the bar adds what the open page lists: a country, a future trip or a past trip.
 
 **Permissions the app will require:**
 - User location: the permission message explains that it is needed to count visa-free days automatically
@@ -78,9 +83,9 @@ Given a user has selected a country whose visa-free days they would like to trac
 When the user adds, edits or deletes a past trip (country, date range)  
 Then the number of days used is calculated from the dates  
 And visa-free days are recalculated on the dashboard and in future trips  
-And past trips are placed at the bottom of the dashboard, so that they do not distract from the number of days left  
+And past trips are on their own page, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And adding past trips, including days already spent in the current country, is the user's responsibility. The text on the past trips card explains this. The app does not ask separately and does not block anything
+And adding past trips, including days already spent in the current country, is the user's responsibility. The text on the Past trips page explains this. The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
 
 ### AC 4 - Push notifications
 

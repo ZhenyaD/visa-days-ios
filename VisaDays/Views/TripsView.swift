@@ -11,13 +11,7 @@ struct TripsView: View {
         let trips = ledger.upcoming
 
         List {
-            Text("Trips")
-                .font(.system(size: 40))
-                .tracking(-1.6)
-                .padding(.top, 28)
-                .padding(.bottom, 24)
-                .accessibilityAddTraits(.isHeader)
-                .plainRow()
+            PageTitle("Trips")
 
             ForEach(trips) { trip in
                 Button { open(.trip(TripForm(trip, kind: .future))) } label: {
@@ -41,15 +35,6 @@ struct TripsView: View {
                         .buttonStyle(MainButtonStyle())
                 }
                 .plainRow()
-
-                if model.data.past.isEmpty {
-                    PastTripsCard(
-                        title: "Travelled recently?",
-                        text: "Add your recent trips first, so the limits are correct. If you have none, skip this and start planning.",
-                        trips: [],
-                        open: open
-                    )
-                }
             }
         }
         .plainList()
@@ -86,7 +71,7 @@ private struct TripRow: View {
             .fixedSize()
         }
         .monospacedDigit()
-        .padding(.vertical, 20)
+        .padding(.vertical, 18)
         .topLine()
         .contentShape(.rect)
         .accessibilityElement(children: .combine)

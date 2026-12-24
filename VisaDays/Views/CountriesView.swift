@@ -3,6 +3,7 @@ import VisaDaysCore
 
 struct CountriesView: View {
     let open: (RootView.Sheet) -> Void
+    let showPastTrips: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -13,8 +14,11 @@ struct CountriesView: View {
         let others = model.data.tracked.compactMap { model.list.area(id: $0) }.filter { $0.id != current?.id }
 
         List {
+            PageTitle("Countries")
+
             Group {
                 if model.locationAccess != .on { locationNotice }
+                PastTripsHint(showPastTrips: showPastTrips)
 
                 if let presence = model.data.presence {
                     if let current, let stay = ledger.currentStay, model.isTracked(current.id) {
@@ -51,13 +55,6 @@ struct CountriesView: View {
                 }
             }
 
-            PastTripsCard(
-                title: "Past trips",
-                text: "Only needed if you travelled recently or already spent days in the country you are in. Add those trips once, so the days left are correct. After that, the app counts on its own while location is on.",
-                trips: model.data.past.sorted { $0.from > $1.from },
-                open: open
-            )
-
             Text("Visa-free days for the Ukrainian passport only.\nRules checked \(model.list.lastUpdated.fullText).")
                 .font(.footnote)
                 .foregroundStyle(Theme.mute)
@@ -92,7 +89,7 @@ struct CountriesView: View {
             .background(Theme.card, in: .rect(cornerRadius: 16))
         }
         .buttonStyle(.plain)
-        .padding(.top, 12)
+        .padding(.bottom, 20)
     }
 
     /// The user is in a country whose days are not shown: not in the list, or not tracked.
@@ -111,21 +108,20 @@ struct CountriesView: View {
                 .buttonStyle(MainButtonStyle())
             }
         }
-        .padding(.vertical, 28)
+        .padding(.top, 20)
+        .padding(.bottom, 26)
+        .topLine()
     }
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("No countries yet")
-                .font(.system(size: 32))
-                .tracking(-0.9)
+            Text("No countries yet").font(.title2)
             Text("Add the countries you want to track and see how many visa-free days you have in each.")
                 .foregroundStyle(Theme.mute)
                 .padding(.bottom, 14)
             Button("Add countries") { open(.addCountries) }
                 .buttonStyle(MainButtonStyle())
         }
-        .padding(.top, 44)
         .padding(.bottom, 8)
     }
 }
@@ -181,8 +177,9 @@ private struct CurrentAreaView: View {
             }
             .padding(.top, 18)
         }
-        .padding(.top, 28)
-        .padding(.bottom, 32)
+        .padding(.top, 20)
+        .padding(.bottom, 26)
+        .topLine()
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }

@@ -49,14 +49,31 @@ struct MainButtonStyle: ButtonStyle {
     }
 }
 
-struct SoftButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(Theme.ink)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Theme.fill, in: .capsule)
-            .opacity(configuration.isPressed ? 0.7 : 1)
+/// The title at the top of a page, with an optional short text under it.
+struct PageTitle: View {
+    let title: String
+    let text: String?
+
+    init(_ title: String, text: String? = nil) {
+        self.title = title
+        self.text = text
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 40))
+                .tracking(-1.6)
+                .accessibilityAddTraits(.isHeader)
+            if let text {
+                Text(text)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.mute)
+            }
+        }
+        .padding(.top, 20)
+        .padding(.bottom, 22)
+        .plainRow()
     }
 }
 
@@ -107,6 +124,22 @@ struct PlaceName: View {
 }
 
 extension View {
+    /// Dark glass. Before iOS 26 the system has none, so blur, a dark tint and a light edge stand in for it.
+    @ViewBuilder
+    func glass(in shape: some InsettableShape) -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(.regular.tint(Theme.glass.opacity(0.6)), in: shape)
+        } else {
+            background {
+                shape
+                    .fill(.ultraThinMaterial)
+                    .overlay { shape.fill(Theme.glass.opacity(0.7)) }
+                    .overlay { shape.strokeBorder(Theme.glassEdge, lineWidth: 1) }
+                    .shadow(color: .black.opacity(0.5), radius: 12, y: 8)
+            }
+        }
+    }
+
     /// Removes the standard list look, because the design draws its own rows.
     func plainRow(background: Color = Theme.background) -> some View {
         listRowInsets(EdgeInsets(top: 0, leading: Theme.margin, bottom: 0, trailing: Theme.margin))

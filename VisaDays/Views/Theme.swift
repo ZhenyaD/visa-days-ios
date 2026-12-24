@@ -16,8 +16,17 @@ enum Theme {
     static let remove = Color(hex: 0xD4342C)
 
     static let tabBar = Color(hex: 0x1D1D20)
-    /// The brightest gray: the selected tab and the Undo message.
+    /// The brightest gray, used for the Undo message.
     static let raised = Color(hex: 0x36363B)
+
+    /// The dark tint of the bottom bar and the plus button.
+    static let glass = Color(hex: 0x1F1F22)
+    static let glassEdge = LinearGradient(
+        colors: [.white.opacity(0.3), .white.opacity(0.07), .white.opacity(0.07), .white.opacity(0.22)],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+    static let selectedTab = Color(hex: 0x4A4A50).opacity(0.56)
+    static let tabIcon = Color(hex: 0xA9A9AE)
 
     static let margin: CGFloat = 24
 
