@@ -123,6 +123,14 @@ struct DataTests {
         }
     }
 
+    @Test func everyAreaHasAFlag() {
+        let flags = repository.appending(path: "VisaDays/Assets.xcassets/Flags")
+        for area in appList.areas {
+            let code = area.countryCodes.count > 1 ? "EU" : area.countryCodes[0]
+            #expect(FileManager.default.fileExists(atPath: flags.appending(path: "\(code).imageset").path), "\(area.name)")
+        }
+    }
+
     @Test func everySourceIsAWebLink() {
         #expect(appList.areas.allSatisfy { $0.sourceUrl.scheme == "https" })
     }

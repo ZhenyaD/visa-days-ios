@@ -1,24 +1,16 @@
 import SwiftUI
 import VisaDaysCore
 
-/// A round flag, cut from the flag emoji so that every country has one.
+/// A round flag. The artwork is drawn for circles, so nothing is cut off or stretched.
 struct Flag: View {
+    /// ISO country code, or "EU" for the Schengen Area.
     let code: String
     var size: CGFloat = 32
 
-    private var emoji: String {
-        String(String.UnicodeScalarView(code.unicodeScalars.compactMap { Unicode.Scalar(0x1F1E6 + $0.value - 65) }))
-    }
-
     var body: some View {
-        Text(emoji)
-            // The smallest size at which the emoji covers the whole circle.
-            .font(.system(size: size * 1.9))
-            .fixedSize()
+        Image("Flags/\(code)")
+            .resizable()
             .frame(width: size, height: size)
-            // Completes the circle for Nepal, whose flag is not a rectangle.
-            .background(Theme.fill)
-            .clipShape(.circle)
             .accessibilityHidden(true)
     }
 }

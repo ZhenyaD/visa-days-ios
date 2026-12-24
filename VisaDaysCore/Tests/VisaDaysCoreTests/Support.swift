@@ -16,12 +16,13 @@ func here(_ country: String, since from: String, elsewhereUntil: String? = nil) 
     Presence(countryCode: country, from: day(from), lastSeen: day(from), elsewhereUntil: elsewhereUntil.map(day))
 }
 
+let repository = URL(filePath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent().deletingLastPathComponent()
+
 /// The list that ships with the app, so the tests also check its contents.
 let appList: AreaList = {
-    let file = URL(filePath: #filePath)
-        .deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().deletingLastPathComponent()
-        .appending(path: "data/visa-free-areas.json")
+    let file = repository.appending(path: "data/visa-free-areas.json")
     return try! AreaList(json: Data(contentsOf: file))
 }()
 
