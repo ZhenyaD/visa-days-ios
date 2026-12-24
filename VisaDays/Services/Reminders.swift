@@ -6,14 +6,25 @@ import VisaDaysCore
 @MainActor
 final class Reminders {
     private let center = UNUserNotificationCenter.current()
+    private let options: UNAuthorizationOptions = [.alert, .sound, .badge]
     private var isAllowed = false
 
     func readPermission() async {
-        isAllowed = await center.notificationSettings().authorizationStatus == .authorized
+        let settings = await center.notificationSettings()
+        isAllowed = settings.authorizationStatus == .authorized
+        if isAllowed, settings.badgeSetting == .notSupported {
+            // Allowed before the app had a badge. This adds it without asking the user again.
+            _ = try? await center.requestAuthorization(options: options)
+        }
     }
 
     func requestPermission() async {
-        isAllowed = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        isAllowed = (try? await center.requestAuthorization(options: options)) ?? false
+    }
+
+    /// Called when the user opens the app.
+    func clearBadge() {
+        center.setBadgeCount(0)
     }
 
     /// Replaces all scheduled notifications.
@@ -27,6 +38,7 @@ final class Reminders {
             let left = item.reminder.daysLeft
             let content = UNMutableNotificationContent()
             content.sound = .default
+            content.badge = 1
             content.title = "\(left) days left in \(area.name)"
             content.body = "Must leave by \((item.reminder.day + left).fullText)"
             let seconds = max(1, item.date.timeIntervalSinceNow)

@@ -59,6 +59,7 @@ final class AppModel {
 
     func becameActive() {
         refresh()
+        reminders.clearBadge()
         tracker.checkNow()
         Task {
             await reminders.readPermission()

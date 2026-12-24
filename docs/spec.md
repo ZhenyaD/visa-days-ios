@@ -91,6 +91,7 @@ When the progress bar of the current country reaches:
 - amber - 14 days left
 
 Then notify the user about it  
+And a badge "1" is displayed on the app icon until the user opens the app. The user can turn banners, sounds and the badge on or off separately in iPhone Settings  
 And there is no notification below 7 days left, because it is too late to plan the next trip  
 And notifications cover only the current stay, not future trips
 
