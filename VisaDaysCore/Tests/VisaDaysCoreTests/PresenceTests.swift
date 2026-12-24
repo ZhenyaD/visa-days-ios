@@ -60,18 +60,19 @@ struct ReminderTests {
             .reminders.map { "\($0.daysLeft) \($0.day.iso)" }
     }
 
-    @Test func threeRemindersBeforeTheLastDay() {
-        #expect(reminders("09 Oct 2026", "RS", since: "09 Oct 2026") == ["14 2026-12-23", "7 2026-12-30", "0 2027-01-06"])
+    @Test func twoRemindersBeforeTheLastDay() {
+        #expect(reminders("09 Oct 2026", "RS", since: "09 Oct 2026") == ["14 2026-12-23", "7 2026-12-30"])
     }
 
     @Test func passedRemindersAreDropped() {
-        #expect(reminders("31 Dec 2026", "RS", since: "09 Oct 2026") == ["0 2027-01-06"])
+        #expect(reminders("24 Dec 2026", "RS", since: "09 Oct 2026") == ["7 2026-12-30"])
+        #expect(reminders("31 Dec 2026", "RS", since: "09 Oct 2026") == [])
         #expect(reminders("07 Jan 2027", "RS", since: "09 Oct 2026") == [])
     }
 
     @Test func aStayThatNeverHadFourteenDaysLeftSkipsThatReminder() {
         #expect(area("hong-kong").daysAllowed == 14)
-        #expect(reminders("01 Mar 2027", "HK", since: "01 Mar 2027") == ["7 2027-03-07", "0 2027-03-14"])
+        #expect(reminders("01 Mar 2027", "HK", since: "01 Mar 2027") == ["7 2027-03-07"])
     }
 
     @Test func aReminderIsNeverSentTwice() {
@@ -86,6 +87,7 @@ struct ReminderTests {
         #expect(ReminderSchedule([reminder], planned: before.planned, now: after, timeZone: utc).pending.isEmpty)
         #expect(ReminderSchedule([reminder], planned: [:], now: after, timeZone: utc).pending.count == 1)
 
+        // Also covers reminders planned by an older version of the app.
         let cancelled = ReminderSchedule([], planned: before.planned, now: midnight, timeZone: utc)
         #expect(cancelled.planned.isEmpty)
     }

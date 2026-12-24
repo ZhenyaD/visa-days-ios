@@ -87,11 +87,11 @@ And adding past trips, including days already spent in the current country, is t
 Given a user has selected a country whose visa-free days they would like to track  
 And the user has enabled push notifications  
 When the progress bar of the current country reaches:
-- red - 0 days left
 - red - 7 days left
 - amber - 14 days left
 
 Then notify the user about it  
+And there is no notification below 7 days left, because it is too late to plan the next trip  
 And notifications cover only the current stay, not future trips
 
 ### AC 5 - Location and missed days

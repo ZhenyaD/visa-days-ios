@@ -1,6 +1,6 @@
 import Foundation
 
-/// The notifications for the current stay: 14, 7 and 0 days left.
+/// The notifications for the current stay: 14 and 7 days left.
 public struct ReminderPlan: Equatable, Sendable {
     public struct Reminder: Equatable, Identifiable, Sendable {
         public let id: String
@@ -8,7 +8,7 @@ public struct ReminderPlan: Equatable, Sendable {
         public let day: Day
     }
 
-    public static let thresholds = [14, 7, 0]
+    public static let thresholds = [14, 7]
     /// Local time of day, so that a reminder never arrives at night.
     public static let hour = 10
 

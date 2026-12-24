@@ -20,6 +20,7 @@ Build these from the spec:
 | Town | The prototype shows it next to the country. Put it on its own row under the country, in Trips and in Past trips |
 | Trip dates | The prototype shortens dates within one month. Always show the month in both dates, see US 2 AC 1 |
 | Single dates | The prototype shows "07 Jan 2027". Leave out the zero: "7 Jan 2027" |
+| Reminder at 0 days | The prototype shows one. There are only two reminders: 14 and 7 days left |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields

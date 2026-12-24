@@ -27,13 +27,8 @@ final class Reminders {
             let left = item.reminder.daysLeft
             let content = UNMutableNotificationContent()
             content.sound = .default
-            if left == 0 {
-                content.title = "Last day in \(area.name)"
-                content.body = "0 days left. Leave today."
-            } else {
-                content.title = "\(left) days left in \(area.name)"
-                content.body = "Must leave by \((item.reminder.day + left).fullText)"
-            }
+            content.title = "\(left) days left in \(area.name)"
+            content.body = "Must leave by \((item.reminder.day + left).fullText)"
             let seconds = max(1, item.date.timeIntervalSinceNow)
             let trigger: UNNotificationTrigger
             if seconds < 60 {

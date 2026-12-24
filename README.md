@@ -9,7 +9,7 @@ An iOS app that counts the visa-free days left in each country or area and helps
 - **Dashboard:** days used, days left and the "must leave by" date for each area you add.
 - **Future trips:** plan ahead and see whether each trip fits the limit.
 - **Automatic counting:** the app uses your location to update the days.
-- **Notifications:** reminders at 14, 7 and 0 days left.
+- **Notifications:** reminders at 14 and 7 days left.
 
 The full requirements, counting rules and worked examples are in the [product spec](docs/spec.md).
 
