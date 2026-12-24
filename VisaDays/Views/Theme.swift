@@ -63,8 +63,9 @@ extension Day {
 }
 
 extension Trip {
-    /// "4 – 20 Jan 2027", "1 Feb – 2 Mar 2027"
+    /// "4 – 20 Jan 2027", "1 Feb – 2 Mar 2027", or "24 Dec 2026" for one day
     var datesText: String {
+        if from == to { return "\(to.shortText) \(to.components.year)" }
         let a = from.components, b = to.components
         let start = a.year != b.year ? "\(from.shortText) \(a.year)" : a.month != b.month ? from.shortText : "\(a.day)"
         return "\(start) – \(to.shortText) \(b.year)"
