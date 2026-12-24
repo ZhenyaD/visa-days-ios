@@ -27,6 +27,7 @@ The full requirements, counting rules and worked examples are in the [product sp
 | Path | Contents |
 |---|---|
 | `docs/spec.md` | Product requirements, acceptance criteria and counting rules |
+| `data/visa-free-areas.json` | Day limits per area for a Ukrainian passport, with sources |
 | `CLAUDE.md` | Project rules for Claude Code |
 
 The app is a planning aid, not legal advice. Always check the official source before you travel.
