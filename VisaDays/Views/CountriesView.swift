@@ -164,7 +164,6 @@ private struct CurrentAreaView: View {
                 Text("\(stay.left)")
                     .font(.system(size: 112, weight: .light))
                     .tracking(-6)
-                    .monospacedDigit()
                     .foregroundStyle(alert ?? Theme.ink)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(stay.left == 1 ? "day left" : "days left")
