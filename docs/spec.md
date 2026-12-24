@@ -128,6 +128,7 @@ When the user creates a trip by:
 
 Then the trip is added to the list in chronological order (closest trip at the top, furthest trip at the bottom)  
 And the town, if entered, is displayed on its own row under the country (the same applies to past trips)  
+And trip dates are always displayed in one format, in future and past trips: 2 Oct – 30 Oct 2027. If the years are different, both are displayed: 26 Dec 2026 – 5 Jan 2027  
 And the user sees the number of days allowed for each trip and the number of days left, considering past trips and the current number of days  
 And if the trip exceeds the available visa-free days, the user sees by how many days and cannot save it  
 And if the trip overlaps with another trip by more than one day, the user sees it and cannot save it (one shared travel day is allowed and counts in both countries/areas), unless the later trips are shifted (see AC 5)
