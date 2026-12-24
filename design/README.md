@@ -11,9 +11,10 @@ Build these from the spec:
 | Case | What to do |
 |---|---|
 | Current country is not in the list (US 1 AC 6) | The prototype has no screen for it. Use the layout of a current country that is not tracked: country name, then the AC 6 message, with no button |
+| "Turn on" in the location notice (US 1 AC 5) | iOS shows its permission prompt only once. After a refusal, open the app's page in iPhone Settings |
 | Location never allowed (US 1 AC 5) | The prototype always knows a current country. Show only the "Turn on location" notice and the list |
 | New entry straight after leaving (Rule 2) | `Engine.current` joins stays that touch, so a visa run does not restart the count. Follow Rule 2 |
-| Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Say that days already spent in the current country must be added too |
+| Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Mention that days already spent in the current country count too. The card text is enough, with no separate prompt |
 | Extra conditions | Many are longer than one line. Let the text wrap |
 | Flags | The prototype draws 9. The list has 87 areas, so use a complete set |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and hides the town in Trips. Let it wrap |
