@@ -16,7 +16,8 @@ enum Theme {
     static let remove = Color(hex: 0xD4342C)
 
     static let tabBar = Color(hex: 0x1D1D20)
-    static let selectedTab = Color(hex: 0x36363B)
+    /// The brightest gray: the selected tab and the Undo message.
+    static let raised = Color(hex: 0x36363B)
 
     static let margin: CGFloat = 24
 

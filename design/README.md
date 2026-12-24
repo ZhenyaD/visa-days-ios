@@ -21,6 +21,7 @@ Build these from the spec:
 | Trip dates | The prototype shortens dates within one month. Always show the month in both dates, see US 2 AC 1 |
 | Single dates | The prototype shows "07 Jan 2027". Leave out the zero: "7 Jan 2027" |
 | Reminder at 0 days | The prototype shows one. There are only two reminders: 14 and 7 days left |
+| Undo message | The prototype shows it in white. Make it gray with light text, so that the plus button is the only white element at the bottom |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields

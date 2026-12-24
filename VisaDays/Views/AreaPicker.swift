@@ -61,7 +61,7 @@ struct AreaPicker: View {
             Spacer()
             Image(systemName: isSelected(area) ? "checkmark.circle.fill" : "circle")
                 .font(.title2.weight(.light))
-                .foregroundStyle(isSelected(area) ? Theme.ink : Theme.selectedTab)
+                .foregroundStyle(isSelected(area) ? Theme.ink : Theme.raised)
         }
         .padding(.vertical, 10)
         .frame(minHeight: 64)

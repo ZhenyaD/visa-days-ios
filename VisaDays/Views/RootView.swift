@@ -73,11 +73,11 @@ struct RootView: View {
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .font(.subheadline)
-                .foregroundStyle(Theme.background)
+                .foregroundStyle(Theme.ink)
                 .padding(.leading, 20)
                 .padding(.trailing, 14)
                 .frame(minHeight: 52)
-                .background(Theme.ink, in: .rect(cornerRadius: 26))
+                .background(Theme.raised, in: .rect(cornerRadius: 26))
                 .transition(.opacity)
             }
             HStack {
@@ -92,7 +92,7 @@ struct RootView: View {
                                 .foregroundStyle(tab == item ? Theme.ink : Theme.mute)
                                 .padding(.horizontal, 18)
                                 .frame(height: 48)
-                                .background(tab == item ? Theme.selectedTab : .clear, in: .capsule)
+                                .background(tab == item ? Theme.raised : .clear, in: .capsule)
                         }
                         .accessibilityAddTraits(tab == item ? .isSelected : [])
                     }
