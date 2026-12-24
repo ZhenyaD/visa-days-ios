@@ -34,6 +34,8 @@ struct RootView: View {
             }
         }
         .foregroundStyle(Theme.ink)
+        // Keeps rows from showing behind the clock and battery while scrolling.
+        .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(Theme.background) }
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
         .background(Theme.background)
         .sheet(item: $sheet) { sheet in
