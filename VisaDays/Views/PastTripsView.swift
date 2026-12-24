@@ -12,7 +12,7 @@ struct PastTripsView: View {
         List {
             PageTitle(
                 "Past trips",
-                text: "Add recent trips once, including days already spent where you are now. After that, the app counts on its own while location is on."
+                text: "Add recent trips once.\nAfter that, the app counts on its own."
             )
 
             ForEach(trips) { trip in
