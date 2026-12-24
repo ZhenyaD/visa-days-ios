@@ -56,10 +56,8 @@ extension Day {
     /// "5 Mar"
     var shortText: String { "\(components.day) \(Self.monthNames[components.month - 1].prefix(3))" }
 
-    /// "05 Mar 2027"
-    var fullText: String {
-        (components.day < 10 ? "0" : "") + "\(shortText) \(components.year)"
-    }
+    /// "5 Mar 2027"
+    var fullText: String { "\(shortText) \(components.year)" }
 }
 
 extension Trip {

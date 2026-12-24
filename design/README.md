@@ -19,6 +19,7 @@ Build these from the spec:
 | Flags | The prototype draws 9. The list has 85 areas, so use a complete set. The app uses circle-flags (MIT licence, see `VisaDays/ThirdPartyNotices.txt`) |
 | Town | The prototype shows it next to the country. Put it on its own row under the country, in Trips and in Past trips |
 | Trip dates | The prototype shortens dates within one month. Always show the month in both dates, see US 2 AC 1 |
+| Single dates | The prototype shows "07 Jan 2027". Leave out the zero: "7 Jan 2027" |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields

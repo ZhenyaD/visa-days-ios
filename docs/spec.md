@@ -48,7 +48,7 @@ Then display the selected country in the tracker with:
 - number of visa-free days allowed
 - number of visa-free days used
 - number of visa-free days left (for the current country/area: days left after today; for the others: how many days in a row the user could stay if they entered today)
-- "must leave by" date, only for the current country/area, in the following format: dd mmm yyyy (e.g. 24 Mar 2027)
+- "must leave by" date, only for the current country/area, in the following format: d mmm yyyy, without a leading zero (e.g. 7 Jan 2027). All dates in the app use it
 - progress bar showing the days left: full at the maximum, empty at 0 (red - 7 days left or fewer, amber - 8 to 14 days left, green - the rest)
 
 And "must leave by" is the last legal day: on that day the user sees 0 days left, and from the next day the user sees 0 days left and "Limit exceeded"  
@@ -180,8 +180,8 @@ On every day of a stay, count back the length of the period (180 days for Scheng
 The days allowed and the length of the period come from the list, e.g. 30 in 60 days for Bosnia and Herzegovina.
 
 **Example:**
-- The user stays in Schengen from 01 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
-- On 01 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
+- The user stays in Schengen from 1 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
+- On 1 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
 - 30 Jun 2027 is the earliest date to return. From this date the user can stay for 90 days in a row, until 27 Sep 2027, because each new day replaces an old one that drops out of the 180-day period.
 
 ## Rule 2 - Days per entry (e.g. 30 per entry for Thailand)
@@ -191,8 +191,8 @@ Each new entry starts a new count of the days allowed. The number comes from the
 Two stays in the same area that follow each other without a gap are one stay, unless the user was in another country between them or saved them as separate future trips. Example: the user leaves Thailand on 30 Mar 2027, visits Laos and returns on 31 Mar 2027. The count restarts, and "must leave by" is 29 Apr 2027.
 
 **Example:**
-- The user enters Thailand on 01 Mar 2027. "Must leave by" is 30 Mar 2027.
-- The user leaves on 30 Mar 2027 and enters again on 02 Apr 2027. The count restarts, and "must leave by" is 01 May 2027.
+- The user enters Thailand on 1 Mar 2027. "Must leave by" is 30 Mar 2027.
+- The user leaves on 30 Mar 2027 and enters again on 2 Apr 2027. The count restarts, and "must leave by" is 1 May 2027.
 - Extra condition for Thailand: visa-free entry by land is generally limited to two times per calendar year.
 
 ## Rule 3 - Travel day
@@ -208,5 +208,5 @@ A day spent in two countries/areas counts in both.
 When future trips are checked, the current stay is assumed to last until the next planned trip starts, but never past the last legal day.
 
 **Example:**
-- The user is in Serbia since 09 Oct 2026, and the next trip starts on 04 Jan 2027. The Serbian stay is counted until 04 Jan 2027, which is 88 days.
-- A trip to Serbia from 03 Mar 2027 to 09 Mar 2027 has 2 days available, so it is 5 days over the limit.
+- The user is in Serbia since 9 Oct 2026, and the next trip starts on 4 Jan 2027. The Serbian stay is counted until 4 Jan 2027, which is 88 days.
+- A trip to Serbia from 3 Mar 2027 to 9 Mar 2027 has 2 days available, so it is 5 days over the limit.
