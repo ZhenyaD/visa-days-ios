@@ -12,9 +12,12 @@ struct Flag: View {
 
     var body: some View {
         Text(emoji)
-            .font(.system(size: size * 1.5))
+            // The smallest size at which the emoji covers the whole circle.
+            .font(.system(size: size * 1.9))
             .fixedSize()
             .frame(width: size, height: size)
+            // Completes the circle for Nepal, whose flag is not a rectangle.
+            .background(Theme.fill)
             .clipShape(.circle)
             .accessibilityHidden(true)
     }
