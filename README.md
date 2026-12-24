@@ -2,7 +2,7 @@
 
 An iOS app that counts the visa-free days left in each country or area and helps plan future trips. It is made for digital nomads travelling with a Ukrainian passport.
 
-**Status:** specification done, design is next.
+**Status:** specification and design done, app setup is next.
 
 ## What version 1 does
 
@@ -16,7 +16,7 @@ The full requirements, counting rules and worked examples are in the [product sp
 ## Roadmap
 
 - [x] Product spec
-- [ ] Design in Claude Design
+- [x] Design in Claude Design
 - [ ] App build in SwiftUI with Claude Code
 - [ ] Testing on a real iPhone
 - [ ] TestFlight
@@ -27,6 +27,7 @@ The full requirements, counting rules and worked examples are in the [product sp
 | Path | Contents |
 |---|---|
 | `docs/spec.md` | Product requirements, acceptance criteria and counting rules |
+| `design/visa-days.html` | Clickable prototype made in Claude Design, with mock data |
 | `data/visa-free-areas.json` | Confirmed day limits per area for a Ukrainian passport, with sources |
 | `data/unconfirmed-areas.json` | Areas waiting for an official source, not used by the app |
 | `CLAUDE.md` | Project rules for Claude Code |
