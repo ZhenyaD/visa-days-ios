@@ -11,7 +11,7 @@ struct TripsView: View {
         let trips = ledger.upcoming
 
         List {
-            PageTitle("Trips")
+            PageTitle("Trips", text: "Tap + to plan a trip. The app checks that you have enough days for it.")
 
             ForEach(trips) { trip in
                 Button { open(.trip(TripForm(trip, kind: .future))) } label: {
@@ -26,11 +26,8 @@ struct TripsView: View {
             }
 
             if trips.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 16) {
                     Text("No trips yet").font(.title2)
-                    Text("Plan a trip and see if it fits your visa-free days.")
-                        .foregroundStyle(Theme.mute)
-                        .padding(.bottom, 14)
                     Button("Add trip") { open(.trip(TripForm(kind: .future))) }
                         .buttonStyle(MainButtonStyle())
                 }

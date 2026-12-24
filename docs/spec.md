@@ -30,6 +30,11 @@ iOS
 **Navigation:**  
 Three pages: Countries (the dashboard), Trips (future trips) and Past trips. The bar at the bottom shows an icon for each page without text, and the page title says where the user is. The plus button next to the bar adds what the open page lists: a country, a future trip or a past trip.
 
+Each page has a small gray help text under the title, two rows at most:
+- Countries: "Tap + to add a country and see how many visa-free days you have left there."
+- Trips: "Tap + to plan a trip. The app checks that you have enough days for it."
+- Past trips: "Add recent trips once. After that, the app counts on its own while location is on."
+
 **Permissions the app will require:**
 - User location: the permission message explains that it is needed to count visa-free days automatically
 - Push notifications: if the user refused them, they can turn them on later in iPhone Settings
@@ -85,7 +90,7 @@ Then the number of days used is calculated from the dates
 And visa-free days are recalculated on the dashboard and in future trips  
 And past trips are on their own page, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And adding past trips, including days already spent in the current country, is the user's responsibility. The text under the title of the Past trips page takes two rows: "Add recent trips once. After that, the app counts on its own while location is on." The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
+And adding past trips, including days already spent in the current country, is the user's responsibility. The help text on the Past trips page says to add them once. The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
 
 ### AC 4 - Push notifications
 

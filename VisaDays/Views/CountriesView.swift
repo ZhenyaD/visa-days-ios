@@ -14,7 +14,7 @@ struct CountriesView: View {
         let others = model.data.tracked.compactMap { model.list.area(id: $0) }.filter { $0.id != current?.id }
 
         List {
-            PageTitle("Countries")
+            PageTitle("Countries", text: "Tap + to add a country and see how many visa-free days you have left there.")
 
             Group {
                 if model.locationAccess != .on { locationNotice }
@@ -114,11 +114,8 @@ struct CountriesView: View {
     }
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 16) {
             Text("No countries yet").font(.title2)
-            Text("Add the countries you want to track and see how many visa-free days you have in each.")
-                .foregroundStyle(Theme.mute)
-                .padding(.bottom, 14)
             Button("Add countries") { open(.addCountries) }
                 .buttonStyle(MainButtonStyle())
         }

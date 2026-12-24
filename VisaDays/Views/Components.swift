@@ -49,12 +49,12 @@ struct MainButtonStyle: ButtonStyle {
     }
 }
 
-/// The title at the top of a page, with an optional short text under it.
+/// The title at the top of a page, with a short help text under it.
 struct PageTitle: View {
     let title: String
-    let text: String?
+    let text: String
 
-    init(_ title: String, text: String? = nil) {
+    init(_ title: String, text: String) {
         self.title = title
         self.text = text
     }
@@ -65,11 +65,9 @@ struct PageTitle: View {
                 .font(.system(size: 40))
                 .tracking(-1.6)
                 .accessibilityAddTraits(.isHeader)
-            if let text {
-                Text(text)
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.mute)
-            }
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(Theme.mute)
         }
         .padding(.top, 20)
         .padding(.bottom, 22)
