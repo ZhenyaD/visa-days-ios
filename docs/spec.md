@@ -57,7 +57,7 @@ Then display the selected country in the tracker with:
 - current country/area highlighted and displayed at the top
 - number of visa-free days allowed
 - number of visa-free days used
-- number of visa-free days left (for the current country/area: days left after today; for the others: how many days in a row the user could stay if they entered today)
+- number of visa-free days left (for the current country/area: days left after today; for the others: days allowed minus days used, so the number grows by one each time an old day drops out of the period)
 - "must leave by" date, only for the current country/area, in the following format: d mmm yyyy, without a leading zero (e.g. 7 Jan 2027). All dates in the app use it
 - progress bar showing the days left: full at the maximum, empty at 0 (red - 7 days left or fewer, amber - 8 to 14 days left, green - the rest)
 
@@ -194,6 +194,7 @@ The days allowed and the length of the period come from the list, e.g. 30 in 60 
 - The user stays in Schengen from 1 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
 - On 1 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
 - 30 Jun 2027 is the earliest date to return. From this date the user can stay for 90 days in a row, until 27 Sep 2027, because each new day replaces an old one that drops out of the 180-day period.
+- While the user is not in Schengen, the Days left page shows days allowed minus days used: 1 day left on 30 Jun 2027, 2 on 1 Jul 2027, and so on up to 90. An unbroken stay can be longer than this number, never shorter. The trip check and "must leave by" use the exact limit.
 
 ## Rule 2 - Days per entry (e.g. 30 per entry for Thailand)
 

@@ -64,7 +64,7 @@ struct AreaDetailView: View {
                 ? "Limit exceeded since \((stay.leaveBy + 1).fullText)"
                 : "\(stay.left.dayText) left after today"
         }
-        return allowance.left > 0 ? "Enter today, stay up to \(allowance.left.dayText)" : "No days available today"
+        return "\(allowance.left.dayText) left"
     }
 
     private func line(_ label: String, _ value: String) -> some View {

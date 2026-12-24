@@ -14,7 +14,8 @@ public struct CurrentStay: Equatable, Sendable {
 /// An area the user is not in.
 public struct Allowance: Equatable, Sendable {
     public let used: Int
-    /// How many days in a row the user could stay if they entered today.
+    /// Days allowed minus days used. An unbroken stay from today can be longer,
+    /// because old days drop out of the period meanwhile, but it is never shorter.
     public let left: Int
 }
 
@@ -126,11 +127,9 @@ public struct Ledger: Sendable {
     }
 
     public func allowance(in area: VisaArea) -> Allowance {
-        let ranges = actualRanges(area)
-        let used = area.window.map {
-            Counting.used(on: today, days: Counting.days(in: ranges), window: $0)
-        }
-        return Allowance(used: used ?? 0, left: Counting.longestStay(in: area, from: today, ranges: ranges))
+        guard let window = area.window else { return Allowance(used: 0, left: area.daysAllowed) }
+        let used = Counting.used(on: today, days: Counting.days(in: actualRanges(area)), window: window)
+        return Allowance(used: used, left: max(0, area.daysAllowed - used))
     }
 
     /// Rule 2. Past trips that touch the current stay belong to it,

@@ -14,7 +14,7 @@ struct RollingWindowTests {
         for date in ["01 Jun 2027", "29 Jun 2027"] {
             #expect(ledger(date, past: [winter]).allowance(in: area("schengen")).left == 0)
         }
-        #expect(ledger("30 Jun 2027", past: [winter]).allowance(in: area("schengen")).left == 90)
+        #expect(ledger("30 Jun 2027", past: [winter]).allowance(in: area("schengen")).left == 1)
         let check = ledger("01 Apr 2027", past: [winter])
             .check(TripDraft(trip("schengen", "30 Jun 2027", "27 Sep 2027")))
         #expect(check?.over == 0)
@@ -40,7 +40,47 @@ struct RollingWindowTests {
         let bosnia = area("bosnia-and-herzegovina")
         let past = [trip("bosnia-and-herzegovina", "01 Jan 2027", "30 Jan 2027")]
         #expect(ledger("01 Mar 2027", past: past).allowance(in: bosnia).left == 0)
-        #expect(ledger("02 Mar 2027", past: past).allowance(in: bosnia).left == 30)
+        #expect(ledger("02 Mar 2027", past: past).allowance(in: bosnia).left == 1)
+        #expect(ledger("31 Mar 2027", past: past).allowance(in: bosnia).left == 30)
+    }
+
+    @Test func daysLeftComeBackOneByOne() {
+        // The first day drops out on 28 Aug 2027, the last on 10 Sep 2027.
+        let past = [trip("moldova", "01 Mar 2027", "14 Mar 2027")]
+        let firstBack = day("28 Aug 2027")
+        for offset in -167...30 {
+            let state = Ledger(today: firstBack + offset, list: appList, past: past, trips: [], presence: nil)
+            let expected = min(90, 76 + max(0, offset + 1))
+            #expect(state.allowance(in: area("moldova")) == Allowance(used: 90 - expected, left: expected))
+        }
+    }
+
+    @Test func daysLeftComeBackAfterSeveralTrips() {
+        let past = [
+            trip("schengen", "02 Jan 2027", "07 Jan 2027"), trip("schengen", "03 Feb 2027", "15 Feb 2027"),
+            trip("schengen", "20 May 2027", "03 Jun 2027")
+        ]
+        let expected = [
+            ("03 Jun 2027", 56), ("30 Jun 2027", 56), ("01 Jul 2027", 57), ("06 Jul 2027", 62), ("01 Aug 2027", 62),
+            ("02 Aug 2027", 63), ("14 Aug 2027", 75), ("15 Nov 2027", 75), ("16 Nov 2027", 76), ("30 Nov 2027", 90)
+        ]
+        for (date, left) in expected {
+            #expect(ledger(date, past: past).allowance(in: area("schengen")).left == left, "\(date)")
+        }
+    }
+
+    @Test func daysLeftNeverPromiseMoreThanTheRuleAllows() {
+        let past = [
+            trip("schengen", "02 Jan 2027", "07 Jan 2027"), trip("schengen", "03 Feb 2027", "15 Apr 2027"),
+            trip("schengen", "20 May 2027", "10 Jun 2027")
+        ]
+        for offset in 0...250 {
+            let today = day("11 Jun 2027") + offset
+            let left = Ledger(today: today, list: appList, past: past, trips: [], presence: nil).allowance(in: area("schengen")).left
+            let longest = Counting.longestStay(in: area("schengen"), from: today, ranges: past.map { $0.from...$0.to })
+            #expect(left <= longest)
+            #expect((left == 0) == (longest == 0))
+        }
     }
 
     @Test func pastDaysInTheCurrentCountryCount() {
