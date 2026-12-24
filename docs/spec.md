@@ -85,7 +85,7 @@ Then the number of days used is calculated from the dates
 And visa-free days are recalculated on the dashboard and in future trips  
 And past trips are on their own page, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And adding past trips, including days already spent in the current country, is the user's responsibility. The text under the title of the Past trips page takes two rows: "Add recent trips once. After that, the app counts on its own." The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
+And adding past trips, including days already spent in the current country, is the user's responsibility. The text under the title of the Past trips page takes two rows: "Add recent trips once. After that, the app counts on its own while location is on." The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
 
 ### AC 4 - Push notifications
 
