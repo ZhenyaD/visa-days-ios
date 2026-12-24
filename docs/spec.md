@@ -14,7 +14,7 @@ iOS
 
 **User Activities:**
 
-1. Dashboard:
+1. Days left (the dashboard):
 - View the current number of visa-free days in selected countries.
 - Add countries to the list.
 - Remove countries from the list.
@@ -28,10 +28,10 @@ iOS
 - Add, edit and delete past trips to correct the current number of visa-free days left (low priority, usually done once after installing the app).
 
 **Navigation:**  
-Three pages: Countries (the dashboard), Trips (future trips) and Past trips. The bar at the bottom shows an icon for each page without text, and the page title says where the user is. The plus button next to the bar adds what the open page lists: a country, a future trip or a past trip.
+Three pages: Days left (the dashboard), Trips (future trips) and Past trips. The bar at the bottom shows an icon for each page without text, and the page title says where the user is. The plus button next to the bar adds what the open page lists: a country, a future trip or a past trip.
 
 Each page has a small gray help text under the title, two rows at most:
-- Countries: "Tap + to add a country and see how many visa-free days you have left there."
+- Days left: "Tap + to add a country and see how many visa-free days you have left there."
 - Trips: "Tap + to plan a trip. The app checks that you have enough days for it."
 - Past trips: "Add recent trips once. After that, the app counts on its own while location is on."
 

@@ -4,12 +4,12 @@ import VisaDaysCore
 /// The three pages, the bar that switches between them, and everything shown above them.
 struct RootView: View {
     enum Tab: CaseIterable {
-        case countries, trips, pastTrips
+        case daysLeft, trips, pastTrips
 
         /// The bar shows icons only, so VoiceOver reads this.
         var title: String {
             switch self {
-            case .countries: "Countries"
+            case .daysLeft: "Days left"
             case .trips: "Trips"
             case .pastTrips: "Past trips"
             }
@@ -17,7 +17,7 @@ struct RootView: View {
 
         var icon: String {
             switch self {
-            case .countries: "globe"
+            case .daysLeft: "globe"
             case .trips: "airplane"
             case .pastTrips: "clock.arrow.circlepath"
             }
@@ -25,7 +25,7 @@ struct RootView: View {
 
         var addLabel: String {
             switch self {
-            case .countries: "Add country"
+            case .daysLeft: "Add country"
             case .trips: "Add trip"
             case .pastTrips: "Add past trip"
             }
@@ -47,14 +47,14 @@ struct RootView: View {
     }
 
     @Environment(AppModel.self) private var model
-    @State private var tab = Tab.countries
+    @State private var tab = Tab.daysLeft
     @State private var sheet: Sheet?
     @Namespace private var selection
 
     var body: some View {
         Group {
             switch tab {
-            case .countries: CountriesView(open: open, showPastTrips: { tab = .pastTrips })
+            case .daysLeft: DaysLeftView(open: open, showPastTrips: { tab = .pastTrips })
             case .trips: TripsView(open: open)
             case .pastTrips: PastTripsView(open: open)
             }
@@ -173,7 +173,7 @@ struct RootView: View {
 
     private func add() {
         switch tab {
-        case .countries: open(.addCountries)
+        case .daysLeft: open(.addCountries)
         case .trips: open(.trip(TripForm(kind: .future)))
         case .pastTrips: open(.trip(TripForm(kind: .past)))
         }

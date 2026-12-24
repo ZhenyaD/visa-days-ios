@@ -1,7 +1,7 @@
 import SwiftUI
 import VisaDaysCore
 
-struct CountriesView: View {
+struct DaysLeftView: View {
     let open: (RootView.Sheet) -> Void
     let showPastTrips: () -> Void
 
@@ -14,7 +14,7 @@ struct CountriesView: View {
         let others = model.data.tracked.compactMap { model.list.area(id: $0) }.filter { $0.id != current?.id }
 
         List {
-            PageTitle("Countries", text: "Tap + to add a country and see how many visa-free days you have left there.")
+            PageTitle("Days left", text: "Tap + to add a country and see how many visa-free days you have left there.")
 
             Group {
                 if model.locationAccess != .on { locationNotice }

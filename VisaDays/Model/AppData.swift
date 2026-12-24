@@ -3,7 +3,7 @@ import VisaDaysCore
 
 /// Everything the app remembers. It stays on the phone.
 struct AppData: Codable {
-    /// Ids of the areas on the Countries screen, in the order they were added.
+    /// Ids of the areas on the Days left page, in the order they were added.
     var tracked: [String] = []
     var past: [Trip] = []
     var trips: [Trip] = []
