@@ -127,6 +127,7 @@ When the user creates a trip by:
 - selecting the date range (the calendar displays the available number of visa-free days based on the "from" date and the selected country)
 
 Then the trip is added to the list in chronological order (closest trip at the top, furthest trip at the bottom)  
+And the town, if entered, is displayed on its own row under the country (the same applies to past trips)  
 And the user sees the number of days allowed for each trip and the number of days left, considering past trips and the current number of days  
 And if the trip exceeds the available visa-free days, the user sees by how many days and cannot save it  
 And if the trip overlaps with another trip by more than one day, the user sees it and cannot save it (one shared travel day is allowed and counts in both countries/areas), unless the later trips are shifted (see AC 5)

@@ -85,23 +85,24 @@ struct SheetHeader<Title: View>: View {
     }
 }
 
-/// A country and an optional town. The town is cut first when there is no room.
+/// A country with the optional town on its own row. A long town is cut, the country is not.
 struct PlaceName: View {
     let name: String
     let town: String
     var isRed = false
 
     var body: some View {
-        Group {
-            if town.isEmpty {
-                Text(name).fontWeight(.medium)
-            } else {
-                Text(name).fontWeight(.medium) + Text(" \(town)").foregroundStyle(isRed ? Theme.red : Theme.mute)
+        VStack(alignment: .leading, spacing: 1) {
+            Text(name)
+                .fontWeight(.medium)
+                .foregroundStyle(isRed ? Theme.red : Theme.ink)
+                .multilineTextAlignment(.leading)
+            if !town.isEmpty {
+                Text(town)
+                    .foregroundStyle(isRed ? Theme.red : Theme.mute)
+                    .lineLimit(1)
             }
         }
-        .foregroundStyle(isRed ? Theme.red : Theme.ink)
-        .lineLimit(2)
-        .multilineTextAlignment(.leading)
     }
 }
 

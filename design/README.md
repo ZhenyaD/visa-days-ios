@@ -17,7 +17,8 @@ Build these from the spec:
 | Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Mention that days already spent in the current country count too. The card text is enough, with no separate prompt |
 | Extra conditions | Show the row only when the area has a condition. The list keeps each one short enough for one row |
 | Flags | The prototype draws 9. The list has 85 areas, so use a complete set. The app uses circle-flags (MIT licence, see `VisaDays/ThirdPartyNotices.txt`) |
-| Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and hides the town in Trips. Let it wrap |
+| Town | The prototype shows it next to the country. Put it on its own row under the country, in Trips and in Past trips |
+| Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields
 
