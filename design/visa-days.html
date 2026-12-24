@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visa days</title>
+<meta name="claude:search" content="Tappable phone prototype of a visa-free days tracker for Ukrainian passport holders. Shows days left in the current country, a list of tracked countries, past trips, and a planner that checks whether future trips fit the 90 in 180 or per-entry limits. Minimal dark interface with a large day counter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<!--
+IMPLEMENTATION NOTES: Visa days, iOS app
+
+This file is the approved design as a working prototype. Use it with docs/spec.md.
+Where the two differ, docs/spec.md wins. Section 3 is already included there.
+Read design/README.md first: it lists what this prototype does not cover.
+Rebuild the screens natively (SwiftUI suggested). Do not wrap this page in a web view.
+
+1. HOW THE FILE IS ORGANISED
+   style          All colours, sizes and spacing. Colour tokens are in :root.
+   script#engine  Counting logic, no DOM. Port it with the changes in design/README.md.
+                  Section 6 has test cases.
+   script#data    Mock data. The real list is data/visa-free-areas.json.
+   script#ui      Screens and actions.
+
+2. SCREENS
+   Countries  Current area at the top: days left, bar, "Must leave by", "Days used".
+              Then the other tracked areas, each with days used, days left and a bar.
+              Then the optional Past trips card, then the passport note.
+   Trips      Future trips in date order. A trip that no longer fits stays and turns red.
+   Sheets     Add countries (search), country details, trip editor. Future and past trips
+              share one editor; past trips have no limit check and cannot end after today.
+   Empty      Both tabs have an empty state for a new user.
+
+3. DECIDED AFTER THE PRD WAS WRITTEN
+   - The rule (90 in 180, 30 per entry) shows in country details and in the country picker,
+     not on the Countries screen.
+   - Country details, in this order: Days allowed, Days used, Rule, Condition (only if there
+     is one), Official source, Last checked. The headline and every value fit on one line.
+   - Bars show days LEFT. They are full at the maximum and empty from right to left.
+   - Past trips is an optional card that explains when it is needed.
+   - Swipe left on a tracked country, past trip or future trip shows Remove; a long swipe
+     removes at once. Use native swipe actions. Every removal offers Undo.
+     The current area is removed from its details sheet.
+   - If a future trip runs into the next one, it can be saved with "Save and shift later
+     trips". The next trip then starts on the day this one ends (one shared travel day), and
+     all later trips move by the same number of days. Lengths and gaps stay the same.
+     Not offered if the trip is over its limit, or if it overlaps an EARLIER trip.
+   - Country and town share one line. A long town is cut with an ellipsis; the country is
+     never cut. The town field takes up to 40 characters.
+
+4. DECISIONS THE PRD LEAVES OPEN, AS BUILT HERE
+   - The current stay is assumed to last until the next planned trip starts, but never past
+     the last legal day. This is why the Serbia trip in March is 5 days over.
+   - Days over = trip length minus the days available from its first day.
+   - Saving a trip is allowed even if it pushes a LATER saved trip over its limit.
+     The later trip turns red (PRD US 2, AC 4).
+   - Per-entry limits: two separately saved trips count as two entries.
+   - Days used for a per-entry area the user is not in is always 0.
+   - With location off, the last known area stays at the top, marked "Last known".
+
+5. TO BUILD (not in this prototype)
+   - Areas file on GitHub: data/visa-free-areas.json, fields in data/README.md.
+     design/README.md maps them to the names used in this prototype.
+     The source link is null in the mock data, so "Open" shows a message here.
+     Keep the last good copy on the device and use it if an update fails.
+   - Location check once a day to find the current area.
+   - Location gaps (PRD US 1, AC 5): same area before and after = count the missed days there.
+     Different areas = do not count them until the user adds a past trip.
+   - Local notifications at 14, 7 and 0 days left, for the current stay only.
+     The banner here shows the wording.
+   - Permission prompts for location and notifications.
+   - Proper flag assets. The flags here are simplified drawings.
+
+   Prototype only, leave out: elements marked data-prototype, the DEMO object, #side, the
+   actions demo, ddate, dloc, dtrip, dnew and reset, window.__app, and window.claude calls.
+   The date is fixed at 24 Dec 2026 here; the app uses the real date.
+
+6. TEST CASES FOR THE ENGINE
+   Rolling 90/180
+     Stay 01 Jan to 31 Mar 2027: 90 used, 0 left, must leave by 31 Mar 2027.
+     After that stay: 0 days available on 01 Jun and 29 Jun, 90 on 30 Jun (until 27 Sep).
+     In Serbia since 09 Oct 2026, must leave by 06 Jan 2027:
+       24 Dec 77 used 13 left | 30 Dec 83 used 7 left | 06 Jan 90 used 0 left
+       07 Jan 91 used 0 left, limit exceeded
+   Per entry 30
+     Enter 01 Mar 2027: must leave by 30 Mar. Enter again 02 Apr: must leave by 01 May.
+   Trips (mock data, 24 Dec 2026): length / available
+     Budva 17/90 | Phuket 30/30 | Belgrade 7/2, 5 over | Barcelona 52/90
+   Overlap
+     Turkey 15 to 25 Jan against Montenegro 04 to 20 Jan: 6 shared days, blocked.
+     Turkey from 20 Jan: 1 shared day, allowed.
+   Shift
+     Move Phuket to 04 Feb to 05 Mar and shift: Belgrade 05 to 11 Mar,
+     Barcelona 12 Mar to 02 May.
+
+7. STYLE
+   Dark only. Status colour by days left: red 0 to 7, amber 8 to 14, green 15 and up.
+   Font: Geist (open licence). SF Pro is a fine native substitute.
+-->
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#161618;--line:#242427;--fill:#2a2a2e;--ink:#f5f5f3;--mute:#96969c;--green:#4fc78e;--amber:#f3b23f;--red:#ff6259;--redbg:#3a1a1a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Geist,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;border-radius:0}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,p{margin:0;font-weight:400}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.app{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:var(--bg)}
+.scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 128px}
+.demo{font-size:13px;color:var(--mute);border:1px dashed #4a4a50;border-radius:22px;padding:0 10px;height:44px;pointer-events:auto}
+.notice{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 16px;margin-top:12px;background:var(--card);border-radius:16px;font-size:15px}
+.notice-do{font-weight:500;flex:none}
+.hero{display:block;width:100%;padding:28px 0 32px}
+.where{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:500}
+.where-sub{margin-left:auto;font-size:14px;font-weight:400;color:var(--mute)}
+.count{display:flex;align-items:last baseline;gap:12px;margin:10px 0 14px}
+.big{font-size:112px;line-height:1;font-weight:300;letter-spacing:-.06em;margin-left:-5px}
+.big-l{font-size:20px;color:var(--mute)}
+.hbar{display:block;height:10px;border-radius:5px;background:var(--fill);overflow:hidden}
+.hbar-in{display:block;height:10px;border-radius:5px}
+.meta{display:flex;justify-content:space-between;gap:16px;margin-top:18px}
+.k{display:block;font-size:14px;color:var(--mute)}
+.v{display:block;font-size:17px;font-weight:500;margin-top:2px}
+.end{text-align:right}
+.sw{position:relative;overflow:hidden;margin:0 -24px}
+.sw-in{margin:0}
+.rm{position:absolute;top:0;right:0;bottom:0;width:96px;background:#d4342c;color:#fff;font-size:16px;font-weight:500;text-align:center}
+.sw-f{display:flow-root;position:relative;padding:0 24px;background:var(--bg);touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw-f *{touch-action:pan-y}
+.sw-c{padding:0 20px;background:var(--card)}
+.sw-open{transform:translateX(-96px)}
+.past{margin-top:36px;padding:20px 0;background:var(--card);border-radius:24px;overflow:hidden}
+.past-h{display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+.past-t{font-size:17px;font-weight:500}
+.opt{font-size:13px;color:var(--mute);border:1px solid #3a3a3f;border-radius:12px;padding:2px 10px}
+.past-p{font-size:15px;line-height:1.45;color:var(--mute);padding:8px 20px 16px}
+.past-b{padding:4px 20px 0}
+.soft{display:block;width:100%;height:48px;border-radius:24px;background:var(--fill);text-align:center;font-size:15px;font-weight:500}
+.none{padding:44px 0 8px}
+.none-t{font-size:32px;line-height:1.15;letter-spacing:-.03em}
+.none-p{color:var(--mute);padding:10px 0 24px}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:16px 0;border-top:1px solid var(--line)}
+.flag{flex:none;display:block;width:32px;height:32px;border-radius:50%;overflow:hidden}
+.mid{flex:1}
+.name{display:block;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.town{font-weight:400;color:var(--mute)}
+.sub{display:block;font-size:14px;color:var(--mute);margin-top:1px;font-variant-numeric:tabular-nums}
+.num{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.n{display:block;font-size:28px;line-height:1.1;font-weight:400;letter-spacing:-.03em}
+.n-of{font-size:17px;color:var(--mute);letter-spacing:0}
+.bar{height:3px;border-radius:2px;background:var(--fill);margin-top:10px;overflow:hidden}
+.bar-in{height:3px;border-radius:2px}
+.foot{padding:24px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+.title{font-size:40px;font-weight:400;letter-spacing:-.04em;padding:28px 0 24px;line-height:1.1}
+.empty{padding:24px 0;color:var(--mute);border-top:1px solid var(--line)}
+.dock{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:40px 24px 24px;background:linear-gradient(to bottom,rgba(11,11,12,0),#0b0b0c 55%);pointer-events:none}
+.tabs{display:flex;background:#1d1d20;border-radius:28px;padding:4px;pointer-events:auto}
+.tab{height:48px;padding:0 18px;border-radius:24px;font-size:15px;font-weight:500;color:var(--mute)}
+.tab-on{background:#36363b;color:var(--ink)}
+.plus{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);pointer-events:auto}
+.veil{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;display:flex;flex-direction:column;background:var(--card);border-radius:28px 28px 0 0;overflow:hidden}
+.sheet-tall{height:94%}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:16px 24px 8px;flex:none}
+.sh-t{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:500}
+.x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:var(--mute);border-radius:50%}
+.sb{overflow-y:auto;padding:0 24px 20px;flex:1 1 auto}
+.sf{padding:12px 24px 24px;flex:none;border-top:1px solid var(--line)}
+.field{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;border-bottom:1px solid var(--line)}
+.field-l{color:var(--mute);width:76px;flex:none;font-size:15px}
+.field-v{flex:1;height:52px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:10px}
+.in{flex:1;height:52px;font-size:16px;font-weight:500;outline-offset:-2px}
+.in::placeholder,.search::placeholder{color:var(--mute);font-weight:400;opacity:1}
+.flag-s{width:22px;height:22px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 8px}
+.rb{padding:9px 14px;border-radius:14px;background:#1f1f22;border:1px solid #1f1f22}
+.rb-on{border-color:var(--ink)}
+.mon{display:flex;align-items:center;justify-content:space-between}
+.mon-n{font-weight:500}
+.arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.arrow-l{margin-left:-12px}
+.arrow-r{margin-right:-12px}
+.off{opacity:.25;pointer-events:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr)}
+.dow{text-align:center;font-size:13px;color:var(--mute);height:24px}
+.day{position:relative;height:44px;display:grid;place-items:center;font-size:16px;font-variant-numeric:tabular-nums;width:100%}
+.band{position:absolute;top:3px;bottom:3px;left:0;right:0;background:var(--fill)}
+.band-bad{background:var(--redbg)}
+.band-a{left:50%}
+.band-z{right:50%}
+.dot{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--ink);left:50%;top:3px;margin-left:-19px}
+.dot-bad{background:var(--red)}
+.dn{position:relative;text-align:center}
+.inv{color:var(--bg);font-weight:600}
+.dim{color:#828289}
+.busy{position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--mute)}
+.row:focus-visible{outline-offset:-2px}
+.say{min-height:44px;display:flex;flex-direction:column;justify-content:center;margin-bottom:12px;font-size:15px}
+.say-s{color:var(--mute);font-size:14px}
+.go{display:block;width:100%;height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center}
+.go-off{background:var(--fill);color:var(--mute);cursor:default}
+.del{display:block;width:100%;height:48px;text-align:center;color:var(--red);font-weight:500}
+.search-w{padding:4px 24px 12px;flex:none}
+.search{width:100%;height:48px;border-radius:24px;background:#232327;padding:0 20px;font-size:16px}
+.pick{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;border-bottom:1px solid var(--line)}
+.tickbox{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #4a4a50}
+.tickbox-on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lead{font-size:20px;line-height:1.3;letter-spacing:-.01em;padding:10px 0 22px;white-space:nowrap}
+.line{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-top:1px solid var(--line);width:100%}
+.line-k{color:var(--mute);flex:none}
+.line-v{text-align:right;font-weight:500}
+.push{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#2b2b30;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.6);width:auto}
+.push-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);font-size:19px;font-weight:500;letter-spacing:-.04em}
+.toast{position:absolute;left:24px;right:24px;bottom:96px;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:4px 8px 4px 20px;background:var(--ink);color:var(--bg);border-radius:26px;font-size:15px}
+.toast-b{height:44px;padding:0 14px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 20px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--fill);font-size:15px}
+.chip-on{background:var(--ink);color:var(--bg);font-weight:500}
+#side{display:none}
+.rise{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+.drop{animation:drop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(60%)}}
+@keyframes drop{from{transform:translateY(-140%)}}
+@media (min-width:820px) and (min-height:600px){
+body.framed{display:flex;justify-content:center;align-items:center;gap:56px;background:#1c1c1f}
+.framed .app{width:390px;height:min(844px,calc(100dvh - 32px));margin:0;border-radius:44px}
+.framed #side{display:block;width:300px}
+.framed .demo{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app"><div id="view"></div><div id="over"></div><div id="pushes" aria-live="polite"></div></main>
+<aside id="side" data-prototype aria-label="Demo controls"></aside>
+
+<script id="engine">
+/* Dates are whole-day integers (days since 1970, UTC), so there are no time zone bugs. */
+const D = s => Date.parse(s + 'T00:00:00Z') / 864e5;
+
+const Engine = {
+  /* Every day spent in one area, as a set. First and last days both count. */
+  days(areaId, stays) {
+    const set = new Set();
+    for (const s of stays) if (s.area === areaId) for (let d = s.from; d <= s.to; d++) set.add(d);
+    return set;
+  },
+  /* Days used in the window that ends on day d, d included. */
+  usedOn(set, d, window) {
+    let n = 0;
+    for (let i = d - window + 1; i <= d; i++) if (set.has(i)) n++;
+    return n;
+  },
+  /* How many days in a row someone could stay if they entered on `from`. */
+  maxStay(area, from, stays) {
+    if (area.rule === 'entry') return area.days;
+    const set = this.days(area.id, stays);
+    for (let k = 0; k < area.days; k++) {
+      set.add(from + k);
+      if (this.usedOn(set, from + k, area.window) > area.days) return k;
+    }
+    return area.days;
+  },
+  /* The stay in progress. `stays` includes the current stay up to today. */
+  current(area, today, stays) {
+    const set = this.days(area.id, stays);
+    let start = today;
+    while (set.has(start - 1)) start--;
+    let leaveBy, used;
+    if (area.rule === 'entry') {
+      leaveBy = start + area.days - 1;
+      used = today - start + 1;
+    } else {
+      used = this.usedOn(set, today, area.window);
+      let d = start;
+      for (;; d++) { set.add(d); if (this.usedOn(set, d, area.window) > area.days) break; }
+      leaveBy = d - 1;
+    }
+    return { start, leaveBy, used, left: Math.max(0, leaveBy - today), exceeded: today > leaveBy };
+  },
+  /* Any other area: days used, and days in a row if the user entered today. */
+  other(area, today, stays) {
+    const used = area.rule === 'entry' ? 0 : this.usedOn(this.days(area.id, stays), today, area.window);
+    return { used, left: this.maxStay(area, today, stays) };
+  },
+  /* The current stay runs until the next planned trip, but never past the last legal day. */
+  project(area, now, today, trips) {
+    const active = trips.find(t => t.area === now.area && t.from <= today && t.to >= today);
+    const next = Math.min(...trips.filter(t => t.from >= today).map(t => t.from));
+    const until = active ? active.to : next === Infinity ? today : next;
+    return { area: now.area, from: now.from, to: Math.max(today, Math.min(until, now.leaveBy)) };
+  },
+  /* Does one trip fit, given the past, the current stay and every other trip? */
+  assess(area, trip, { today, past, stay, trips }) {
+    const others = trips.filter(t => t.id !== trip.id);
+    const from = trip.from < today && stay.area !== trip.area ? today : trip.from;
+    const stays = [...past, stay, ...others];
+    const sameEntry = area.rule === 'entry' && stay.area === area.id && from <= stay.to + 1;
+    const allowed = sameEntry ? Math.max(0, stay.from + area.days - from) : this.maxStay(area, from, stays);
+    const len = trip.to == null ? 0 : trip.to - from + 1;
+    const clash = trip.to == null ? [] : others
+      .map(t => ({ trip: t, shared: Math.min(t.to, trip.to) - Math.max(t.from, from) + 1 }))
+      .filter(c => c.shared > 1);
+    return { from, len, allowed, left: Math.max(0, allowed - len), over: Math.max(0, len - allowed), clash };
+  },
+  tone: left => left <= 7 ? 'red' : left <= 14 ? 'amber' : 'green'
+};
+</script>
+
+<script id="data">
+const AREAS = [
+  { id: 'EU', name: 'Schengen', days: 90, rule: 'rolling', window: 180 },
+  { id: 'RS', name: 'Serbia', days: 90, rule: 'rolling', window: 180 },
+  { id: 'ME', name: 'Montenegro', days: 90, rule: 'rolling', window: 180 },
+  { id: 'MD', name: 'Moldova', days: 90, rule: 'rolling', window: 180 },
+  { id: 'TR', name: 'Turkey', days: 90, rule: 'rolling', window: 180 },
+  { id: 'AE', name: 'UAE', days: 30, rule: 'entry' },
+  { id: 'TH', name: 'Thailand', days: 30, rule: 'entry', note: '2 land entries per year' },
+  { id: 'MY', name: 'Malaysia', days: 30, rule: 'entry', note: 'Online form before arrival' },
+  { id: 'ID', name: 'Indonesia', days: 30, rule: 'entry', note: 'Visa on arrival' }
+].map(a => ({ note: null, source: null, checked: D('2026-12-24'), ...a }));
+
+const SEED = () => ({
+  tracked: ['RS', 'EU', 'ME', 'TH'],
+  past: [{ id: 'p1', area: 'EU', town: '', from: D('2026-09-10'), to: D('2026-10-09') }],
+  trips: [
+    { id: 't1', area: 'ME', town: 'Budva', from: D('2027-01-04'), to: D('2027-01-20') },
+    { id: 't2', area: 'TH', town: 'Phuket', from: D('2027-02-01'), to: D('2027-03-02') },
+    { id: 't3', area: 'RS', town: 'Belgrade', from: D('2027-03-03'), to: D('2027-03-09') },
+    { id: 't4', area: 'EU', town: 'Barcelona', from: D('2027-03-10'), to: D('2027-04-30') }
+  ],
+  here: { area: 'RS', from: D('2026-10-09') }
+});
+
+/* Prototype only: simulated dates and places. */
+const DEMO = {
+  dates: [['2026-12-24', '24 Dec'], ['2026-12-30', '30 Dec'], ['2027-01-06', '6 Jan'], ['2027-01-07', '7 Jan']],
+  places: [['RS', 'Serbia'], ['ME', 'Montenegro'], ['off', 'Location off']],
+  arrivedME: D('2026-12-23')
+};
+
+/* Simplified round flags, drawn on a 32 by 32 square. */
+const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const star = (cx, cy, s, f) => `<path fill="${f}" d="M${[...Array(10)].map((_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? s * .4 : s; return (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); }).join('L')}z"/>`;
+const moon = (cx, cy, s, cut, f, b) => `<circle cx="${cx}" cy="${cy}" r="${s}" fill="${f}"/><circle cx="${cx + cut}" cy="${cy}" r="${s * .8}" fill="${b}"/>`;
+const FLAGS = {
+  EU: r(0, 0, 32, 32, '#1f3f9e') + [...Array(12)].map((_, i) => star(16 + 9.5 * Math.cos(i * Math.PI / 6), 16 + 9.5 * Math.sin(i * Math.PI / 6), 2, '#ffd23e')).join(''),
+  RS: r(0, 0, 32, 11, '#c6363c') + r(0, 11, 32, 10, '#1f4a86') + r(0, 21, 32, 11, '#fff') + '<path d="M8 9h7v8q0 4-3.500 5.500Q8 21 8 17z" fill="#c6363c" stroke="#fff"/>',
+  ME: r(0, 0, 32, 32, '#d9b13b') + '<circle cx="16" cy="16" r="13.500" fill="#c4202f"/><path d="M16 9l2 3 6-2-2 7-3 2 1 4-4-1-4 1 1-4-3-2-2-7 6 2z" fill="#d9b13b"/>',
+  MD: r(0, 0, 11, 32, '#1f4fa3') + r(11, 0, 10, 32, '#ffd23e') + r(21, 0, 11, 32, '#c4202f') + '<path d="M13 12h6v5q0 3-3 4-3-1-3-4z" fill="#8a4b24"/>',
+  TR: r(0, 0, 32, 32, '#d81f2f') + moon(13.5, 16, 7, 2.2, '#fff', '#d81f2f') + star(22, 16, 3.6, '#fff'),
+  AE: r(0, 0, 32, 11, '#17804a') + r(0, 11, 32, 10, '#fff') + r(0, 21, 32, 11, '#1a1a1a') + r(0, 0, 10, 32, '#d81f2f'),
+  TH: r(0, 0, 32, 32, '#c4202f') + r(0, 5.500, 32, 21, '#fff') + r(0, 11, 32, 10, '#2b2f63'),
+  MY: r(0, 0, 32, 32, '#fff') + [0, 2, 4, 6].map(i => r(0, i * 4.6, 32, 4.6, '#c4202f')).join('') + r(0, 0, 18, 18.4, '#15245c') + moon(9, 10, 5, 1.8, '#ffd23e', '#15245c') + star(13, 10, 2.8, '#ffd23e'),
+  ID: r(0, 0, 32, 16, '#d81f2f') + r(0, 16, 32, 16, '#fff')
+};
+</script>
+
+<script id="ui">
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const A = id => AREAS.find(a => a.id === id);
+const KEY = 'visa-days-v1';
+
+/* Formatting */
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const LONG = 'January February March April May June July August September October November December'.split(' ');
+const p = d => { const x = new Date(d * 864e5); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), w: x.getUTCDay() }; };
+const full = d => { const x = p(d); return `${String(x.d).padStart(2, '0')} ${MON[x.m]} ${x.y}`; };
+const short = d => { const x = p(d); return `${x.d} ${MON[x.m]}`; };
+const span = (a, b) => { const x = p(a), y = p(b); return (x.y !== y.y ? `${short(a)} ${x.y}` : x.m !== y.m ? short(a) : x.d) + ` – ${short(b)} ${y.y}`; };
+const plural = n => `${n} ${n === 1 ? 'day' : 'days'}`;
+const rule = a => a.rule === 'entry' ? `${a.days} per entry` : `${a.days} in ${a.window} days`;
+const col = t => `var(--${t})`;
+
+/* State */
+const S = { tab: 'now', today: D('2026-12-24'), loc: 'on', sheet: null, push: null, toast: null, swipe: null, ...SEED() };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.trips) Object.assign(S, { tracked: o.tracked, past: o.past, trips: o.trips, here: o.here }); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ tracked: S.tracked, past: S.past, trips: S.trips, here: S.here })); } catch {} };
+
+const stays = () => [...S.past, { area: S.here.area, from: S.here.from, to: S.today }];
+const nowInfo = () => Engine.current(A(S.here.area), S.today, stays());
+const upcoming = () => S.trips.filter(t => t.to >= S.today).sort((a, b) => a.from - b.from || a.to - b.to);
+const check = trip => {
+  const others = upcoming().filter(t => t.id !== trip.id);
+  const now = nowInfo();
+  const stay = Engine.project(A(S.here.area), { area: S.here.area, from: now.start, leaveBy: now.leaveBy }, S.today, trip.to == null ? others.concat({ ...trip, to: trip.from }) : others.concat(trip));
+  return Engine.assess(A(trip.area), trip, { today: S.today, past: S.past, stay, trips: others });
+};
+
+/* Pieces */
+const flag = (id, cls = '') => `<span class="flag ${cls}"><svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true">${FLAGS[id]}</svg></span>`;
+const ico = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = { plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7', ok: 'M6 12.500l4 4 8-9' };
+const btn = (act, v, cls, inner, extra = '') => `<button type="button" id="${act}-${v}" class="${cls}" data-act="${act}" data-v="${v}" ${extra}>${inner}</button>`;
+
+/* Screens */
+function hero() {
+  const a = A(S.here.area);
+  if (!S.tracked.includes(a.id)) return `<div class="hero"><div class="where">${flag(a.id)}${a.name}<span class="where-sub">You are here</span></div><p style="padding:16px 0;color:var(--mute)">Not on your list, so days are not shown.</p>${btn('track', a.id, 'go', `Track ${a.name}`)}</div>`;
+  const n = nowInfo(), c = col(n.exceeded ? 'red' : Engine.tone(n.left));
+  return btn('area', a.id, 'hero', `
+    <span class="where">${flag(a.id)}${a.name}<span class="where-sub">${S.loc === 'on' ? 'You are here' : 'Last known'}</span></span>
+    <span class="count"><span class="big"${n.left <= 7 ? ` style="color:${c}"` : ''}>${n.left}</span><span class="big-l"${n.exceeded ? ` style="color:${c}"` : ''}>${n.exceeded ? 'days left<br>Limit exceeded' : n.left === 1 ? 'day left' : 'days left'}</span></span>
+    <span class="hbar" aria-hidden="true"><span class="hbar-in" style="width:${Math.min(100, n.left / a.days * 100)}%;background:${c}"></span></span>
+    <span class="meta"><span><span class="k">Must leave by</span><span class="v">${full(n.leaveBy)}</span></span><span class="end"><span class="k">Days used</span><span class="v">${n.used} of ${a.days}</span></span></span>`);
+}
+/* A row that slides left to show Remove. `key` is "c:<area>", "p:<past trip>" or "t:<future trip>". */
+const swipe = (key, inner, card) => { const open = S.swipe === key; return `<div class="sw ${card ? 'sw-in' : ''}" data-sw="${key}">${btn('swrm', key, 'rm', 'Remove', `tabindex="${open ? 0 : -1}"`)}<div class="sw-f ${card ? 'sw-c' : ''} ${open ? 'sw-open' : ''}">${inner}</div></div>`; };
+function pastTrips() {
+  const rows = [...S.past].sort((a, b) => b.from - a.from).map(t => swipe('p:' + t.id, btn('past', t.id, 'row', `${flag(t.area)}<span class="mid"><span class="name">${A(t.area).name}${t.town ? ` <span class="town">${esc(t.town)}</span>` : ''}</span><span class="sub">${span(t.from, t.to)}</span></span><span class="num"><span class="sub">${plural(t.to - t.from + 1)}</span></span>`), true)).join('');
+  return `<section class="past"><div class="past-h"><h2 class="past-t">Past trips</h2><span class="opt">Optional</span></div>
+    <p class="past-p">Only needed if you travelled in the last 180 days. Add those trips once, so the days left in your countries are correct. After that, the app counts on its own while location is on.</p>
+    ${rows}<div class="past-b">${btn('newpast', '0', 'soft', 'Add past trip')}</div></section>`;
+}
+function countries() {
+  const rows = S.tracked.filter(id => id !== S.here.area).map(id => {
+    const a = A(id), o = Engine.other(a, S.today, stays());
+    return swipe('c:' + id, btn('area', id, 'row', `${flag(id)}<span class="mid"><span class="name">${a.name}</span><span class="sub">${o.used} of ${a.days} days used</span></span><span class="num"><span class="n">${o.left}</span><span class="sub">days left</span></span>`)
+      + `<div class="bar" style="margin:-6px 0 14px 46px" aria-hidden="true"><div class="bar-in" style="width:${Math.min(100, o.left / a.days * 100)}%;background:${col(Engine.tone(o.left))}"></div></div>`);
+  }).join('');
+  const top = S.tracked.length ? hero() + (rows || '<p class="empty">Add countries to see your days there.</p>')
+    : `<div class="none"><h1 class="none-t">No countries yet</h1><p class="none-p">Add the countries you want to track and see how many visa-free days you have in each.</p>${btn('addc', '0', 'go', 'Add countries')}</div>`;
+  return `${S.loc === 'off' ? btn('loc', 'on', 'notice', '<span>Turn on location for automatic counting</span><span class="notice-do">Turn on</span>') : ''}
+    ${top}${pastTrips()}
+    <p class="foot">Visa-free days for the Ukrainian passport only.<br>Rules checked ${full(AREAS[0].checked)}.</p>`;
+}
+function trips() {
+  const list = upcoming().map(t => {
+    const c = check(t), bad = c.over > 0, red = bad ? ' style="color:var(--red)"' : '';
+    return swipe('t:' + t.id, btn('trip', t.id, 'row', `${flag(t.area)}<span class="mid"><span class="name"${red}>${A(t.area).name}${t.town ? ` <span class="town"${red}>${esc(t.town)}</span>` : ''}</span><span class="sub"${red}>${span(t.from, t.to)}</span></span><span class="num"><span class="n"${red}>${t.to - t.from + 1}<span class="n-of"${red}> / ${c.allowed}</span></span><span class="sub"${red}>${bad ? `${plural(c.over)} over` : `${c.left} left`}</span></span>`, 'style="padding:20px 0"'));
+  }).join('');
+  return `<h1 class="title">Trips</h1>${list || `<div class="none" style="padding-top:0"><h2 class="none-t" style="font-size:24px">No trips yet</h2><p class="none-p">Plan a trip and see if it fits your visa-free days.</p>${btn('addt', '0', 'go', 'Add trip')}</div>
+    ${S.past.length ? '' : `<section class="past"><div class="past-h"><h2 class="past-t">Travelled recently?</h2><span class="opt">Optional</span></div><p class="past-p">If you took trips in the last 180 days, add them first so the limits are correct. If not, skip this and start planning.</p><div class="past-b">${btn('newpast', '0', 'soft', 'Add past trip')}</div></section>`}`}`;
+}
+
+/* Sheets */
+const head = (t, back) => `<div class="sh"><h2 class="sh-t">${t}</h2>${btn(back || 'close', '0', 'x', ico(I.x), 'aria-label="Close"')}</div>`;
+const pickRows = (q, on) => AREAS.filter(a => a.name.toLowerCase().includes(q.trim().toLowerCase())).map(a => {
+  const sel = on(a.id);
+  return btn('pick', a.id, 'pick', `${flag(a.id)}<span class="mid"><span class="name">${a.name}</span><span class="sub">${rule(a)}</span></span><span class="tickbox ${sel ? 'tickbox-on' : ''}">${sel ? ico(I.ok) : ''}</span>`, `aria-pressed="${sel}"`);
+}).join('') || '<p style="padding:24px 0;color:var(--mute)">Nothing found.</p>';
+const picked = id => S.sheet.type === 'add' ? S.tracked.includes(id) : S.sheet.area === id;
+const picker = (title, back) => `${head(title, back)}<div class="search-w"><input id="q" class="search" type="search" placeholder="Search" aria-label="Search countries" autocomplete="off" value="${esc(S.sheet.q || '')}"></div><div class="sb" id="plist">${pickRows(S.sheet.q || '', picked)}</div>`;
+
+function areaSheet(id) {
+  const a = A(id), here = id === S.here.area;
+  const n = here ? nowInfo() : Engine.other(a, S.today, stays());
+  const lead = here ? (n.exceeded ? `Limit exceeded since ${full(n.leaveBy + 1)}` : `${plural(n.left)} left after today`) : n.left ? `Enter today, stay up to ${plural(n.left)}` : 'No days available today';
+  const line = (k, v) => `<div class="line"><span class="line-k">${k}</span><span class="line-v">${v}</span></div>`;
+  return `${head(flag(id) + a.name)}<div class="sb"><p class="lead">${lead}</p>
+    ${line('Days allowed', a.days)}${line('Days used', n.used)}${line('Rule', rule(a))}${a.note ? line('Condition', a.note) : ''}
+    <button type="button" id="source-0" data-act="source" data-v="0" class="line"><span class="line-k">Official source</span><span class="line-v" style="text-decoration:underline">Open</span></button>${line('Last checked', full(a.checked))}
+    </div><div class="sf">${btn('untrack', id, 'del', 'Remove from list')}</div>`;
+}
+
+function calendar(f, info) {
+  const m0 = Date.UTC(f.y, f.m, 1) / 864e5, n = new Date(Date.UTC(f.y, f.m + 1, 0)).getUTCDate(), lead = (p(m0).w + 6) % 7;
+  const past = f.mode === 'past', lastOk = info ? info.from + info.allowed - 1 : Infinity;
+  const busy = d => !past && upcoming().some(t => t.id !== f.id && d >= t.from && d <= t.to);
+  let out = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(x => `<span class="dow">${x}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let i = 0; i < n; i++) {
+    const d = m0 + i, no = past ? d > S.today : d < S.today;
+    const isA = d === f.from, isZ = d === f.to, inR = f.to != null && d >= f.from && d <= f.to, bad = !past && f.from != null && d >= f.from && (d > lastOk || (inR && info.clash.some(c => d >= c.trip.from && d <= c.trip.to)));
+    out += btn('day', d, `day ${no ? 'dim' : ''}`,
+      (inR && f.to > f.from ? `<span class="band ${bad ? 'band-bad' : ''} ${isA ? 'band-a' : ''} ${isZ ? 'band-z' : ''}"></span>` : '') +
+      (isA || isZ ? `<span class="dot ${bad ? 'dot-bad' : ''}"></span>` : '') +
+      `<span class="dn ${isA || isZ ? 'inv' : bad && inR ? '' : bad ? 'dim' : ''}"${bad && inR && !isZ && !isA ? ' style="color:var(--red)"' : ''}>${i + 1}</span>${busy(d) ? '<span class="busy"></span>' : ''}`,
+      `${no ? 'disabled' : ''} aria-label="${full(d)}${busy(d) ? ', another trip' : ''}" ${isA || isZ ? 'aria-pressed="true"' : ''}`);
+  }
+  return `<div class="mon">${btn('mon', '-1', 'arrow arrow-l', ico(I.l), 'aria-label="Previous month"')}<span class="mon-n">${LONG[f.m]} ${f.y}</span>${btn('mon', '1', 'arrow arrow-r', ico(I.r), 'aria-label="Next month"')}</div><div class="cal">${out}</div>`;
+}
+const infoFor = f => f.mode === 'future' && f.area && f.from != null ? check(f) : null;
+/* If this trip runs into the next one: which later trips to move, and by how many days.
+   The next trip then starts on the day this one ends (one shared travel day).
+   All later trips move by the same number of days, so their lengths and gaps stay. */
+function shiftPlan(f, info) {
+  const old = S.trips.find(t => t.id === f.id), ref = old ? Math.min(old.from, f.from) : f.from;
+  const later = upcoming().filter(t => t.id !== f.id && t.from >= ref);
+  const hit = info.clash.map(c => c.trip);
+  if (!hit.every(h => later.some(t => t.id === h.id))) return null;
+  const first = hit.reduce((a, b) => b.from < a.from ? b : a);
+  return { first, by: f.to - first.from, ids: later.filter(t => t.from >= first.from).map(t => t.id) };
+}
+function verdict(f, info) {
+  if (!f.area) return { ok: false, t: 'Choose a country' };
+  if (f.from == null) return { ok: false, t: 'Choose the first day' };
+  if (f.mode === 'past') return f.to == null ? { ok: false, t: 'Choose the last day' } : { ok: true, t: plural(f.to - f.from + 1), s: 'Both the first and last days count' };
+  const a = A(f.area);
+  if (f.to == null) return { ok: false, t: info.allowed ? `${plural(info.allowed)} available` : 'No days available', s: info.allowed ? `From ${short(f.from)} until ${full(info.from + info.allowed - 1)}` : `Entering ${a.name} on ${short(f.from)} would exceed the limit` };
+  if (info.clash.length) {
+    const c = info.clash[0], name = A(c.trip.area).name, sh = shiftPlan(f, info);
+    if (info.over) return { ok: false, bad: true, shift: sh, t: `${plural(info.over)} over the limit`, s: `Also overlaps ${name} by ${plural(c.shared)}. ${sh ? 'Shorten this trip, then you can shift later trips.' : ''}` };
+    if (sh) return { ok: true, bad: true, shift: sh, t: `Overlaps ${A(sh.first.area).name} by ${plural(c.shared)}`, s: `Shift all later trips by ${plural(sh.by)}? ${A(sh.first.area).name} would then start on ${full(f.to)}.` };
+    return { ok: false, bad: true, t: `Overlaps ${name} by ${plural(c.shared)}`, s: 'Only one shared travel day is allowed' };
+  }
+  if (info.over) return { ok: false, bad: true, t: `${plural(info.over)} over the limit`, s: `${plural(info.len)} planned, ${info.allowed} available` };
+  return { ok: true, t: `${plural(info.len)}, fits`, s: `${info.allowed} available, ${info.left} left after` };
+}
+function tripSheet(f) {
+  if (f.picking) return picker('Country', 'unpick');
+  const info = infoFor(f), v = verdict(f, info), past = f.mode === 'past';
+  const box = (k, l) => btn('side', k, `rb ${f.pick === k ? 'rb-on' : ''}`, `<span class="k">${l}</span><span class="v">${f[k] == null ? 'Select' : full(f[k])}</span>`, `aria-pressed="${f.pick === k}"`);
+  return `${head((f.id === 'new' ? 'New ' : 'Edit ') + (past ? 'past trip' : 'trip'))}<div class="sb" id="tsb">
+    <div class="field"><span class="field-l">Country</span>${btn('choose', '0', 'field-v', f.area ? flag(f.area, 'flag-s') + A(f.area).name : '<span style="color:var(--mute);font-weight:400">Select</span>')}</div>
+    <div class="field"><label class="field-l" for="town">Town</label><input id="town" class="in" placeholder="Optional" autocomplete="off" maxlength="40" value="${esc(f.town)}"></div>
+    <div class="range">${box('from', 'From')}${box('to', 'To')}</div>${calendar(f, info)}
+    ${f.id !== 'new' ? btn('del', f.id, 'del', 'Delete trip') : ''}</div>
+    <div class="sf"><div class="say" role="status"><span style="font-weight:500;${v.bad ? 'color:var(--red)' : ''}">${v.t}</span>${v.s ? `<span class="say-s">${v.s}</span>` : ''}</div>${btn('savetrip', '0', `go ${v.ok ? '' : 'go-off'}`, v.shift ? 'Save and shift later trips' : 'Save', v.ok ? '' : 'disabled')}</div>`;
+}
+function demo(where) {
+  const chip = (act, v, l, on) => `<button type="button" id="${where}-${act}-${v}" class="chip ${on ? 'chip-on' : ''}" data-act="${act}" data-v="${v}" ${on === undefined ? '' : `aria-pressed="${on}"`}>${l}</button>`;
+  const place = S.loc === 'off' ? 'off' : S.here.area;
+  return `<div data-prototype><span class="k">Today is</span><div class="seg">${DEMO.dates.map(([v, l]) => chip('ddate', v, l, D(v) === S.today)).join('')}</div>
+    <span class="k">You are in</span><div class="seg">${DEMO.places.map(([v, l]) => chip('dloc', v, l, v === place)).join('')}</div>
+    <span class="k">Examples</span><div class="seg">${chip('dnew', '0', 'New user')}${chip('dtrip', 'shift', 'Shift later trips')}${chip('dtrip', 'over', '40 days in Thailand')}${chip('dtrip', 'lap', 'Turkey overlap')}</div>
+    <div class="seg">${chip('reset', '0', 'Reset all data')}</div></div>`;
+}
+
+/* Render */
+let shown = null;
+function render() {
+  const keep = document.activeElement?.id, sc = $('scroll')?.scrollTop, sb = $('tsb')?.scrollTop;
+  const same = $('scroll')?.dataset.tab === S.tab;
+  $('view').innerHTML = `<div class="scroll" id="scroll" data-tab="${S.tab}">${S.tab === 'now' ? countries() : trips()}</div>
+    <nav class="dock"><div class="tabs">${btn('tab', 'now', `tab ${S.tab === 'now' ? 'tab-on' : ''}`, 'Countries', `aria-current="${S.tab === 'now'}"`)}${btn('tab', 'trips', `tab ${S.tab === 'trips' ? 'tab-on' : ''}`, 'Trips', `aria-current="${S.tab === 'trips'}"`)}</div>${btn('demo', '0', 'demo', 'Demo', 'data-prototype')}${btn('add', '0', 'plus', ico(I.plus), `aria-label="${S.tab === 'now' ? 'Add country' : 'Add trip'}"`)}</nav>`;
+  if (same) $('scroll').scrollTop = sc;
+  $('view').style.height = '100%';
+  const s = S.sheet, key = s && s.type;
+  const body = !s ? '' : s.type === 'area' ? areaSheet(s.id) : s.type === 'add' ? picker('Add countries') : s.type === 'demo' ? `${head('Demo')}<div class="sb">${demo('m')}</div>` : tripSheet(s);
+  $('view').inert = !!s;
+  $('over').innerHTML = s ? `<div class="veil" data-act="close"></div><section class="sheet ${s.type === 'add' || s.picking ? 'sheet-tall' : ''} ${shown !== key ? 'rise' : ''}" role="dialog" aria-modal="true">${body}</section>` : S.toast ? `<div class="toast" role="status"><span>${esc(S.toast.t)}</span>${S.toast.undo ? btn('undo', '0', 'toast-b', 'Undo') : ''}</div>` : '';
+  if (sb && $('tsb')) $('tsb').scrollTop = sb;
+  $('pushes').innerHTML = S.push ? btn('unpush', '0', 'push drop', `<span class="push-i" style="color:var(--red)">${S.push.n}</span><span><span class="name" style="font-size:16px">${S.push.t}</span><span class="sub">${S.push.s}</span></span>`) : '';
+  $('side').innerHTML = `<h2 class="sh-t" style="margin-bottom:20px">Demo</h2>${demo('d')}`;
+  shown = key;
+  if (keep && $(keep)) $(keep).focus({ preventScroll: true });
+}
+
+/* Actions */
+let tt, pt;
+const toast = (t, undo) => { clearTimeout(tt); S.toast = { t, undo }; tt = setTimeout(() => { S.toast = null; if (!S.sheet) render(); }, 5000); };
+const snap = () => JSON.stringify({ tracked: S.tracked, past: S.past, trips: S.trips });
+const openTrip = (mode, t) => { const at = p(t?.from ?? S.today); S.toast = null; S.sheet = { type: 'trip', mode, id: 'new', area: null, town: '', from: null, to: null, pick: 'from', y: at.y, m: at.m, ...t }; };
+function notify() {
+  clearTimeout(pt); S.push = null;
+  const n = nowInfo(), a = A(S.here.area);
+  if (S.loc !== 'on' || n.exceeded || ![0, 7, 14].includes(n.left) || !S.tracked.includes(a.id)) return;
+  S.push = { n: n.left, t: n.left ? `${n.left} days left in ${a.name}` : `Last day in ${a.name}`, s: n.left ? `Must leave by ${full(n.leaveBy)}` : '0 days left. Leave today.' };
+  pt = setTimeout(() => { S.push = null; render(); }, 7000);
+}
+const ACT = {
+  tab: v => { S.tab = v; S.toast = null; },
+  addc: () => { S.sheet = { type: 'add', q: '' }; },
+  addt: () => openTrip('future'),
+  swrm: v => { const [k, id] = [v[0], v.slice(2)]; S.swipe = null; k === 'c' ? ACT.untrack(id) : ACT.del(id, k === 'p' ? 'Past trip removed' : 'Trip removed'); },
+  close: () => { S.sheet = null; },
+  add: () => { S.toast = null; S.tab === 'now' ? S.sheet = { type: 'add', q: '' } : openTrip('future'); },
+  area: v => { S.toast = null; S.sheet = { type: 'area', id: v }; },
+  track: v => { S.tracked.push(v); },
+  untrack: v => { const u = snap(); S.tracked = S.tracked.filter(x => x !== v); S.sheet = null; toast(`${A(v).name} removed`, u); },
+  source: () => { S.sheet = null; toast('The link will come from the live list'); },
+  trip: v => openTrip('future', S.trips.find(t => t.id === v)),
+  past: v => openTrip('past', S.past.find(t => t.id === v)),
+  newpast: () => openTrip('past'),
+  choose: () => { S.sheet.picking = true; S.sheet.q = ''; },
+  unpick: () => { S.sheet.picking = false; },
+  pick: v => { const s = S.sheet; if (s.type === 'add') S.tracked = S.tracked.includes(v) ? S.tracked.filter(x => x !== v) : [...S.tracked, v]; else { s.area = v; s.picking = false; } },
+  side: v => { const s = S.sheet; s.pick = v; if (s[v] != null) { const x = p(s[v]); s.y = x.y; s.m = x.m; } },
+  mon: v => { const s = S.sheet, x = p(Date.UTC(s.y, s.m + +v, 1) / 864e5); s.y = x.y; s.m = x.m; },
+  day: v => { const s = S.sheet, d = +v; if (s.pick === 'from' || s.from == null || d < s.from) { s.from = d; if (s.to != null && s.to < d) s.to = null; s.pick = 'to'; } else s.to = d; },
+  savetrip: () => {
+    const s = S.sheet, v = verdict(s, infoFor(s)); if (!v.ok) return;
+    const k = s.mode === 'past' ? 'past' : 'trips', u = snap(), t = { id: s.id === 'new' ? 'n' + Date.now() : s.id, area: s.area, town: s.town.trim(), from: s.from, to: s.to };
+    if (v.shift) { S.trips = S.trips.map(x => v.shift.ids.includes(x.id) ? { ...x, from: x.from + v.shift.by, to: x.to + v.shift.by } : x); const n = v.shift.ids.length; toast(`${n} later ${n === 1 ? 'trip' : 'trips'} moved by ${plural(v.shift.by)}`, u); }
+    S[k] = [...S[k].filter(x => x.id !== s.id), t]; S.sheet = null;
+  },
+  del: (v, msg) => { const u = snap(); S.past = S.past.filter(t => t.id !== v); S.trips = S.trips.filter(t => t.id !== v); S.sheet = null; toast(msg || 'Trip deleted', u); },
+  undo: () => { Object.assign(S, JSON.parse(S.toast.undo)); S.toast = null; },
+  unpush: () => { S.push = null; },
+  loc: () => { S.loc = 'on'; },
+  /* Prototype only */
+  demo: () => { S.sheet = { type: 'demo' }; },
+  ddate: v => { S.today = D(v); S.sheet = null; S.tab = 'now'; notify(); },
+  dloc: v => {
+    S.sheet = null; S.tab = 'now'; S.push = null;
+    if (v === 'off') { S.loc = 'off'; return; }
+    S.loc = 'on'; S.past = S.past.filter(t => t.id !== 'auto');
+    if (v === 'ME') { S.past.push({ id: 'auto', area: 'RS', town: '', from: D('2026-10-09'), to: DEMO.arrivedME }); S.here = { area: 'ME', from: DEMO.arrivedME }; }
+    else S.here = { area: 'RS', from: D('2026-10-09') };
+  },
+  dtrip: v => {
+    S.tab = 'trips';
+    if (v === 'shift') { if (!S.trips.some(t => t.id === 't2') || !S.trips.some(t => t.id === 't3')) S.trips = SEED().trips; openTrip('future', { ...S.trips.find(t => t.id === 't2'), from: D('2027-02-04'), to: D('2027-03-05') }); S.sheet.m = 2; }
+    else openTrip('future', v === 'over' ? { area: 'TH', from: D('2027-05-03'), to: D('2027-06-11') } : { area: 'TR', from: D('2027-01-15'), to: D('2027-01-25') });
+    if (v === 'over') S.sheet.m = 5;
+    S.sheet.pick = 'to';
+  },
+  dnew: () => { Object.assign(S, { tracked: [], past: [], trips: [], here: { area: 'RS', from: S.today }, loc: 'on', sheet: null, push: null, toast: null, swipe: null, tab: 'now' }); },
+  reset: () => { Object.assign(S, SEED(), { today: D('2026-12-24'), loc: 'on', sheet: null, push: null, toast: null, tab: 'now' }); }
+};
+/* Swipe left: a short swipe shows Remove, a long one removes straight away. */
+let g = null, swiped = false;
+const settle = () => document.querySelectorAll('.sw').forEach(w => { const o = w.dataset.sw === S.swipe, f = w.querySelector('.sw-f'), b = w.querySelector('.rm'); f.style.cssText = ''; b.style.width = ''; b.tabIndex = o ? 0 : -1; f.classList.toggle('sw-open', o); });
+document.addEventListener('pointerdown', e => { const f = e.target.closest('.sw-f'); if (f && e.button === 0) g = { f, w: f.parentNode, x: e.clientX, y: e.clientY, base: f.classList.contains('sw-open') ? -96 : 0, t: 0, on: false }; });
+document.addEventListener('pointermove', e => {
+  if (!g) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (!g.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 8) return; g.on = true; try { g.f.setPointerCapture(e.pointerId); } catch {} g.f.style.transition = 'none'; }
+  g.t = Math.min(0, g.base + dx);
+  g.f.style.transform = `translateX(${g.t}px)`;
+  g.w.querySelector('.rm').style.width = Math.max(96, -g.t) + 'px';
+});
+const drop = e => {
+  if (!g) return;
+  const { on, t, w } = g; g = null; if (!on) return;
+  swiped = true; setTimeout(() => { swiped = false; }, 60);
+  if (e.type === 'pointerup' && -t > w.offsetWidth * .6) { ACT.swrm(w.dataset.sw); save(); render(); return; }
+  S.swipe = e.type === 'pointerup' && -t > 44 ? w.dataset.sw : null;
+  settle();
+};
+document.addEventListener('pointerup', drop);
+document.addEventListener('pointercancel', drop);
+document.addEventListener('click', e => {
+  if (swiped) return;
+  if (S.swipe && !e.target.closest('.rm')) { S.swipe = null; settle(); return; }
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const before = S.sheet;
+  ACT[b.dataset.act](b.dataset.v); save(); render();
+  if (S.sheet && S.sheet !== before && innerWidth > 819) $('over').querySelector('.x')?.focus({ preventScroll: true });
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'town') S.sheet.town = e.target.value;
+  if (e.target.id === 'q') { S.sheet.q = e.target.value; $('plist').innerHTML = pickRows(S.sheet.q, picked); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { ACT.close(); render(); } });
+
+window.__app = { S, ACT, render, check, nowInfo };
+document.body.classList.add('framed');
+const boot = d => { if (d?.trips) Object.assign(S, d, { push: null, toast: null }); render(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
