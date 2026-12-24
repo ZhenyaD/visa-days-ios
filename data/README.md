@@ -22,7 +22,8 @@ Both files use the same fields under `areas`.
 | `ruleType` | `rolling_window` (e.g. 90 in 180) or `per_entry` (e.g. 30 per entry) |
 | `daysAllowed` | Days allowed in the window, or per entry. Any number |
 | `windowDays` | Length of the window. Any number, or `null` for `per_entry` |
-| `condition` | Extra condition shown to the user as information, or `null`. In `unconfirmed-areas.json`, the reason the area is not confirmed |
+| `condition` | Optional. A short extra condition shown in one row, at most 28 characters, or `null`. In `unconfirmed-areas.json`, the reason the area is not confirmed, of any length |
+| `conditionDetails` | Only in `visa-free-areas.json`. The full wording and notes behind `condition`, or `null`. The app does not show it |
 | `sourceUrl` | Page the entry is based on. Always official in `visa-free-areas.json` |
 | `lastChecked` | Date the source was last read, YYYY-MM-DD |
 
@@ -34,6 +35,8 @@ Both files use the same fields under `areas`.
 - If an official source gives days but no window, use `per_entry`.
 - Check the areas in `unconfirmed-areas.json` again on every update. When an official source confirms one, propose moving it to `visa-free-areas.json`.
 - If an area in the app's list is no longer confirmed, propose moving it to `unconfirmed-areas.json`.
+- Set `condition` only when the area has something specific that `daysAllowed` and `windowDays` do not already say, e.g. "2 land entries per year". Use `null` for texts that only explain how a period runs, and for "Biometric passport only", because the app says that once for all areas.
+- If there are several conditions, show the one most likely to stop or shorten a trip. Keep all of them in `conditionDetails`.
 - Propose every change as a pull request. Nothing changes in the app's list until the repository owner approves it.
 - Change `lastChecked` only for sources that were actually opened. Set `lastUpdated` on every update.
 - If a source cannot be opened, keep the old values and say so in the pull request.

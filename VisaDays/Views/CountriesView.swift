@@ -58,7 +58,7 @@ struct CountriesView: View {
                 open: open
             )
 
-            Text("Visa-free days for the Ukrainian passport only.\nRules checked \(model.list.lastUpdated.fullText).")
+            Text("Visa-free days for the Ukrainian biometric passport only.\nRules checked \(model.list.lastUpdated.fullText).")
                 .font(.footnote)
                 .foregroundStyle(Theme.mute)
                 .padding(.vertical, 24)

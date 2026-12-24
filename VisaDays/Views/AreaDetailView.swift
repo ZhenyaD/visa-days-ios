@@ -6,6 +6,7 @@ struct AreaDetailView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let ledger = model.ledger
@@ -27,13 +28,7 @@ struct AreaDetailView: View {
                     line("Days used", "\(stay?.used ?? allowance.used)")
                     line("Rule", area.ruleText)
                     if let condition = area.condition {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Condition").foregroundStyle(Theme.mute)
-                            Text(condition).font(.subheadline)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 15)
-                        .topLine()
+                        line("Condition", condition)
                     }
                     Link(destination: area.sourceUrl) {
                         HStack {
@@ -74,9 +69,14 @@ struct AreaDetailView: View {
 
     private func line(_ label: String, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(label).foregroundStyle(Theme.mute)
+            Text(label).foregroundStyle(Theme.mute).fixedSize()
             Spacer()
-            Text(value).fontWeight(.medium).multilineTextAlignment(.trailing)
+            Text(value)
+                .fontWeight(.medium)
+                .multilineTextAlignment(.trailing)
+                // One row, except at the very large accessibility text sizes.
+                .lineLimit(textSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.75)
         }
         .padding(.vertical, 15)
         .topLine()

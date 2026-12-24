@@ -13,6 +13,7 @@ public struct VisaArea: Codable, Identifiable, Hashable, Sendable {
     public let ruleType: RuleType
     public let daysAllowed: Int
     public let windowDays: Int?
+    /// Something specific that the rule does not say. Short enough for one row.
     public let condition: String?
     public let sourceUrl: URL
     public let lastChecked: Day

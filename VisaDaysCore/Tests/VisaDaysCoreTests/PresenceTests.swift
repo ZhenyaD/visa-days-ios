@@ -109,6 +109,14 @@ struct DataTests {
         #expect(Set(codes).count == codes.count)
     }
 
+    @Test func conditionsFitInOneRow() {
+        for area in appList.areas {
+            #expect((area.condition?.count ?? 0) <= 28, "\(area.name)")
+        }
+        #expect(area("montenegro").condition == nil)
+        #expect(area("thailand").condition == "2 land entries per year")
+    }
+
     @Test func everySourceIsAWebLink() {
         #expect(appList.areas.allSatisfy { $0.sourceUrl.scheme == "https" })
     }

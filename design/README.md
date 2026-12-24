@@ -15,7 +15,7 @@ Build these from the spec:
 | Location never allowed (US 1 AC 5) | The prototype always knows a current country. Show only the "Turn on location" notice and the list |
 | New entry straight after leaving (Rule 2) | `Engine.current` joins stays that touch, so a visa run does not restart the count. Follow Rule 2 |
 | Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Mention that days already spent in the current country count too. The card text is enough, with no separate prompt |
-| Extra conditions | Many are longer than one line. Let the text wrap |
+| Extra conditions | Show the row only when the area has a condition. The list keeps each one short enough for one row |
 | Flags | The prototype draws 9. The list has 87 areas, so use a complete set |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and hides the town in Trips. Let it wrap |
 
