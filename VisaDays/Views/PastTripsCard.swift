@@ -60,7 +60,8 @@ struct PastTripsCard: View {
                 PlaceName(name: area?.name ?? "Country no longer in the list", town: trip.town)
                 Text(trip.datesText).font(.footnote).foregroundStyle(Theme.mute)
             }
-            Spacer()
+            // Leaves enough room for dates in two years on one row.
+            .frame(maxWidth: .infinity, alignment: .leading)
             Text(trip.length.dayText).font(.footnote).foregroundStyle(Theme.mute).fixedSize()
         }
         .monospacedDigit()
