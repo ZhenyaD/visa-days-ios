@@ -24,3 +24,35 @@ public struct ReminderPlan: Equatable, Sendable {
         }
     }
 }
+
+/// Decides when each reminder is delivered, so that none is sent twice when days are recalculated.
+public struct ReminderSchedule: Equatable, Sendable {
+    public struct Item: Equatable, Sendable {
+        public let reminder: ReminderPlan.Reminder
+        public let date: Date
+    }
+
+    /// Delivery times by reminder id. Save it and pass it back in next time.
+    public let planned: [String: Date]
+    /// Reminders that still have to be delivered.
+    public let pending: [Item]
+
+    public init(_ reminders: [ReminderPlan.Reminder], planned previous: [String: Date], now: Date, timeZone: TimeZone = .current) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        // Delivered reminders are remembered for a week. Undelivered ones that no longer apply are dropped.
+        var planned = previous.filter { $0.value <= now && now.timeIntervalSince($0.value) < 7 * 86_400 }
+        var pending: [Item] = []
+        for reminder in reminders where planned[reminder.id] == nil {
+            let c = reminder.day.components
+            let parts = DateComponents(year: c.year, month: c.month, day: c.day, hour: ReminderPlan.hour)
+            guard let morning = calendar.date(from: parts) else { continue }
+            // After the usual hour, for example on arrival in the afternoon, the reminder is sent at once.
+            let date = morning > now ? morning : previous[reminder.id] ?? now.addingTimeInterval(5)
+            planned[reminder.id] = date
+            pending.append(Item(reminder: reminder, date: date))
+        }
+        self.planned = planned
+        self.pending = pending
+    }
+}

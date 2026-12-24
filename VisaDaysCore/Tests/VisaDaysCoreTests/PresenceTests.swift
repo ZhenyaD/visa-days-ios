@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import VisaDaysCore
 
@@ -71,6 +72,22 @@ struct ReminderTests {
     @Test func aStayThatNeverHadFourteenDaysLeftSkipsThatReminder() {
         #expect(area("hong-kong").daysAllowed == 14)
         #expect(reminders("01 Mar 2027", "HK", since: "01 Mar 2027") == ["7 2027-03-07", "0 2027-03-14"])
+    }
+
+    @Test func aReminderIsNeverSentTwice() {
+        let utc = TimeZone(identifier: "UTC")!
+        let reminder = ReminderPlan.Reminder(id: "serbia-7", daysLeft: 7, day: day("30 Dec 2026"))
+        let midnight = Date(timeIntervalSince1970: Double(day("30 Dec 2026").number) * 86_400)
+
+        let before = ReminderSchedule([reminder], planned: [:], now: midnight, timeZone: utc)
+        #expect(before.pending.map(\.date) == [midnight.addingTimeInterval(10 * 3_600)])
+
+        let after = midnight.addingTimeInterval(11 * 3_600)
+        #expect(ReminderSchedule([reminder], planned: before.planned, now: after, timeZone: utc).pending.isEmpty)
+        #expect(ReminderSchedule([reminder], planned: [:], now: after, timeZone: utc).pending.count == 1)
+
+        let cancelled = ReminderSchedule([], planned: before.planned, now: midnight, timeZone: utc)
+        #expect(cancelled.planned.isEmpty)
     }
 }
 
