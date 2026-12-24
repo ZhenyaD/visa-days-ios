@@ -35,8 +35,8 @@ Both files use the same fields under `areas`.
 - If an official source gives days but no window, use `per_entry`.
 - Check the areas in `unconfirmed-areas.json` again on every update. When an official source confirms one, propose moving it to `visa-free-areas.json`.
 - If an area in the app's list is no longer confirmed, propose moving it to `unconfirmed-areas.json`.
-- Set `condition` only when the area has something specific that `daysAllowed` and `windowDays` do not already say, e.g. "2 land entries per year". Use `null` for texts that only explain how a period runs, and for "Biometric passport only", because the app says that once for all areas.
-- If there are several conditions, show the one most likely to stop or shorten a trip. Keep all of them in `conditionDetails`.
+- Never add Belarus, Iran or Russia to either file. The repository owner excluded them.
+- Set `condition` only when it changes the number of days, the period, or how often someone can enter, e.g. "2 land entries per year", or when an online form or permit is needed before an otherwise visa-free trip. Use `null` for everything else: passport validity, purpose of the trip, extensions, documents, registration, and texts that only explain how a period runs. Notes can go in `conditionDetails`.
 - Propose every change as a pull request. Nothing changes in the app's list until the repository owner approves it.
 - Change `lastChecked` only for sources that were actually opened. Set `lastUpdated` on every update.
 - If a source cannot be opened, keep the old values and say so in the pull request.

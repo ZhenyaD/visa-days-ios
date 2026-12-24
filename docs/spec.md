@@ -58,10 +58,11 @@ And the limit type is displayed in the country details and in the country picker
 And multiple countries can be added (no limit)  
 And the app checks the user's location once a day to determine the current country and updates the number of days left (if location hasn't been activated, then display "Turn on location for automatic counting" so that the user is aware)  
 And the app uses the list to determine available visa-free days - the list will be created by an AI agent based on reliable sources (government or embassy websites) and updated monthly for the Ukrainian passport only  
-And the user sees that all visa-free days apply only to the Ukrainian biometric passport  
+And the user sees that all visa-free days apply only to the Ukrainian passport  
 And the list holds only countries/areas whose limit is confirmed by an official source (government or embassy website)  
 And the country details show, in this order: days allowed, days used, rule (days within a period or days per entry), condition (optional), official source link and "last checked" date. If an update fails, the app keeps using the last saved list.  
-And the condition is displayed only when the country/area has something specific that the rule does not say (e.g. 2 land entries per year for Thailand). It fits in one row
+And the condition is displayed only when it changes the number of days, the period or how often the user can enter (e.g. 2 land entries per year for Thailand), or when an online form or permit is needed before the trip (e.g. Malaysia). Other entry requirements, such as passport validity, are not displayed. It fits in one row  
+And Belarus, Iran and Russia are never in the list
 
 ### AC 2 - Remove a country
 

@@ -117,6 +117,12 @@ struct DataTests {
         #expect(area("thailand").condition == "2 land entries per year")
     }
 
+    @Test func excludedCountriesAreNotInTheList() {
+        for code in ["BY", "IR", "RU"] {
+            #expect(appList.area(countryCode: code) == nil)
+        }
+    }
+
     @Test func everySourceIsAWebLink() {
         #expect(appList.areas.allSatisfy { $0.sourceUrl.scheme == "https" })
     }
