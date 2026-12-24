@@ -124,7 +124,12 @@ struct RootView: View {
         .padding(.bottom, 4)
         .background {
             LinearGradient(
-                stops: [.init(color: Theme.background.opacity(0), location: 0), .init(color: Theme.background, location: 0.5)],
+                // Rows stay faintly visible behind the bar, so that the glass has something to show.
+                stops: [
+                    .init(color: Theme.background.opacity(0), location: 0),
+                    .init(color: Theme.background.opacity(0.8), location: 0.65),
+                    .init(color: Theme.background, location: 1)
+                ],
                 startPoint: .top, endPoint: .bottom
             )
             .ignoresSafeArea()
