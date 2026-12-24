@@ -26,8 +26,6 @@ Both files use the same fields under `areas`.
 | `sourceUrl` | Page the entry is based on. Always official in `visa-free-areas.json` |
 | `lastChecked` | Date the source was last read, YYYY-MM-DD |
 
-`noLimitFound` in `unconfirmed-areas.json` holds countries that may qualify but have no known day limit.
-
 ## Update rules
 
 - Include an area only if no embassy visit is needed.

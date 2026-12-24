@@ -117,20 +117,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "brazil",
-      "name": "Brazil",
-      "countryCodes": [
-        "BR"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "burundi",
       "name": "Burundi",
       "countryCodes": [
@@ -327,20 +313,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "georgia",
-      "name": "Georgia",
-      "countryCodes": [
-        "GE"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180. Georgian news reports a 2025 government decree allowing 1 year. The shorter limit is used here.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "ghana",
       "name": "Ghana",
       "countryCodes": [
@@ -397,20 +369,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "israel",
-      "name": "Israel",
-      "countryCodes": [
-        "IL"
-      ],
-      "entryType": "online_authorisation",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "jordan",
       "name": "Jordan",
       "countryCodes": [
@@ -450,20 +408,6 @@
       "windowDays": null,
       "condition": "Ukraine's foreign ministry lists a visa and does not mention an easier entry. The easier entry and days come from an unofficial source.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Visa_requirements_for_Ukrainian_citizens",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "kyrgyzstan",
-      "name": "Kyrgyzstan",
-      "countryCodes": [
-        "KG"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Official source confirms 90 days but gives no 180-day window. The window comes from an unofficial source.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
     {
@@ -843,93 +787,6 @@
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
-    }
-  ],
-  "noLimitFound": [
-    {
-      "name": "Bolivia",
-      "countryCode": "BO",
-      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
-    },
-    {
-      "name": "Guinea-Bissau",
-      "countryCode": "GW",
-      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
-    },
-    {
-      "name": "Lesotho",
-      "countryCode": "LS",
-      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
-    },
-    {
-      "name": "New Zealand",
-      "countryCode": "NZ",
-      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
-    },
-    {
-      "name": "São Tomé and Príncipe",
-      "countryCode": "ST",
-      "reason": "Foreign ministry lists a visa on arrival or e-visa, but no day limit was found."
-    },
-    {
-      "name": "Singapore",
-      "countryCode": "SG",
-      "reason": "E-visa exists, but it may need a local sponsor or travel agent. No day limit was found."
-    },
-    {
-      "name": "Angola",
-      "countryCode": "AO",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Australia",
-      "countryCode": "AU",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Burkina Faso",
-      "countryCode": "BF",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Cameroon",
-      "countryCode": "CM",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Equatorial Guinea",
-      "countryCode": "GQ",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Guyana",
-      "countryCode": "GY",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Liberia",
-      "countryCode": "LR",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Philippines",
-      "countryCode": "PH",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Trinidad and Tobago",
-      "countryCode": "TT",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Turkmenistan",
-      "countryCode": "TM",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
-    },
-    {
-      "name": "Venezuela",
-      "countryCode": "VE",
-      "reason": "An unofficial source lists an online visa, but the foreign ministry does not and no day limit was found."
     }
   ]
 }

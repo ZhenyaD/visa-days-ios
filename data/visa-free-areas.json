@@ -190,6 +190,20 @@
       "lastChecked": "2026-12-24"
     },
     {
+      "id": "brazil",
+      "name": "Brazil",
+      "countryCodes": [
+        "BR"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Tourism and business only.",
+      "sourceUrl": "https://www.gov.br/cbpf/pt-br/pesquisa-e-desenvolvimento/capacitacao-institucional-pci/legislacao/vistos_-_ministerio_das_relacoes_exterior.pdf/@@display-file/file",
+      "lastChecked": "2026-12-24"
+    },
+    {
       "id": "brunei",
       "name": "Brunei",
       "countryCodes": [
@@ -386,6 +400,20 @@
       "lastChecked": "2026-12-24"
     },
     {
+      "id": "georgia",
+      "name": "Georgia",
+      "countryCodes": [
+        "GE"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "per_entry",
+      "daysAllowed": 365,
+      "windowDays": null,
+      "condition": "Set by Georgian law (Government Resolution 255, amended by Resolution 98 of 2 April 2025). Ukraine's foreign ministry still lists a shorter limit of 90 days in 180.",
+      "sourceUrl": "https://matsne.gov.ge/ka/document/view/6463219",
+      "lastChecked": "2026-12-24"
+    },
+    {
       "id": "grenada",
       "name": "Grenada",
       "countryCodes": [
@@ -526,6 +554,20 @@
       "lastChecked": "2026-12-24"
     },
     {
+      "id": "israel",
+      "name": "Israel",
+      "countryCodes": [
+        "IL"
+      ],
+      "entryType": "online_authorisation",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "The online ETA-IL permit is needed before travel.",
+      "sourceUrl": "https://zakon.rada.gov.ua/cgi-bin/laws/main.cgi?nreg=376_042",
+      "lastChecked": "2026-12-24"
+    },
+    {
       "id": "jamaica",
       "name": "Jamaica",
       "countryCodes": [
@@ -565,6 +607,20 @@
       "windowDays": null,
       "condition": "Tourism only. Also issued on arrival at Kuwait airport.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "kyrgyzstan",
+      "name": "Kyrgyzstan",
+      "countryCodes": [
+        "KG"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "The 180 days run from entry.",
+      "sourceUrl": "https://www.gov.kg/ru/npa/s/4495",
       "lastChecked": "2026-12-24"
     },
     {
@@ -890,20 +946,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "reunion",
-      "name": "Réunion",
-      "countryCodes": [
-        "RE"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Biometric passport only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "rwanda",
       "name": "Rwanda",
       "countryCodes": [
@@ -914,6 +956,20 @@
       "daysAllowed": 30,
       "windowDays": null,
       "condition": "Tourism only.",
+      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "reunion",
+      "name": "Réunion",
+      "countryCodes": [
+        "RE"
+      ],
+      "entryType": "visa_free",
+      "ruleType": "rolling_window",
+      "daysAllowed": 90,
+      "windowDays": 180,
+      "condition": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
