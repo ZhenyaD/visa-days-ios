@@ -2,7 +2,7 @@
 
 An iOS app that counts the visa-free days left in each country or area and helps plan future trips. It is made for digital nomads travelling with a Ukrainian passport.
 
-**Status:** specification and design done. The app is an empty shell with a temporary location test.
+**Status:** specification and design done. The first version of the app is being built and tested.
 
 ## What version 1 does
 
@@ -26,7 +26,8 @@ The full requirements, counting rules and worked examples are in the [product sp
 
 | Path | Contents |
 |---|---|
-| `VisaDays.xcodeproj`, `VisaDays/` | The app. Open the project in Xcode 27 |
+| `VisaDays.xcodeproj`, `VisaDays/` | The app: screens, location and notifications. Open the project in Xcode 27 |
+| `VisaDaysCore/` | The day counting, separate from the screens. Run its tests with `swift test` in this folder |
 | `docs/spec.md` | Product requirements, acceptance criteria and counting rules |
 | `design/visa-days.html` | Clickable prototype made in Claude Design, with mock data |
 | `data/visa-free-areas.json` | Confirmed day limits per area for a Ukrainian passport, with sources |
