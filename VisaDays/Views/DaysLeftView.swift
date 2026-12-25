@@ -14,7 +14,8 @@ struct DaysLeftView: View {
         let others = model.data.tracked.compactMap { model.list.area(id: $0) }.filter { $0.id != current?.id }
 
         List {
-            PageTitle("Days left", text: "Tap + to add a country and see how many visa-free days you have left there.")
+            // The hyphen in "visa-free" does not break, so the word stays on one row.
+            PageTitle("Days left", text: "Tap + to add a country and see how many visa\u{2011}free days you have left there.")
 
             Group {
                 if model.locationAccess != .on { locationNotice }

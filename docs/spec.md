@@ -33,7 +33,7 @@ Three pages: Days left (the dashboard), Trips (future trips) and Past trips. The
 Each page has a small gray help text under the title, two rows at most:
 - Days left: "Tap + to add a country and see how many visa-free days you have left there."
 - Trips: "Tap + to plan a trip. The app checks that you have enough days for it."
-- Past trips: "Add recent trips once. After that, the app counts on its own while location is on."
+- Past trips: "Add recent trips once. After that, the app counts days left on its own while location is on."
 
 **Permissions the app will require:**
 - User location: the permission message explains that it is needed to count visa-free days automatically
