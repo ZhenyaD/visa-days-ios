@@ -22,7 +22,8 @@ Both files use the same fields under `areas`.
 | `ruleType` | `rolling_window` (e.g. 90 in 180) or `per_entry` (e.g. 30 per entry) |
 | `daysAllowed` | Days allowed in the window, or per entry. Any number |
 | `windowDays` | Length of the window. Any number, or `null` for `per_entry` |
-| `condition` | Extra condition shown to the user as information, or `null`. In `unconfirmed-areas.json`, the reason the area is not confirmed |
+| `condition` | Optional. A short extra condition shown in one row, at most 28 characters, or `null`. In `unconfirmed-areas.json`, the reason the area is not confirmed, of any length |
+| `conditionDetails` | Only in `visa-free-areas.json`. The full wording and notes behind `condition`, or `null`. The app does not show it |
 | `sourceUrl` | Page the entry is based on. Always official in `visa-free-areas.json` |
 | `lastChecked` | Date the source was last read, YYYY-MM-DD |
 
@@ -34,6 +35,8 @@ Both files use the same fields under `areas`.
 - If an official source gives days but no window, use `per_entry`.
 - Check the areas in `unconfirmed-areas.json` again on every update. When an official source confirms one, propose moving it to `visa-free-areas.json`.
 - If an area in the app's list is no longer confirmed, propose moving it to `unconfirmed-areas.json`.
+- Never add Belarus, Iran or Russia to either file. The repository owner excluded them.
+- Set `condition` only when it changes the number of days, the period, or how often someone can enter, e.g. "2 land entries per year", or when an online form or permit is needed before an otherwise visa-free trip. Use `null` for everything else: passport validity, purpose of the trip, extensions, documents, registration, and texts that only explain how a period runs. Notes can go in `conditionDetails`.
 - Propose every change as a pull request. Nothing changes in the app's list until the repository owner approves it.
 - Change `lastChecked` only for sources that were actually opened. Set `lastUpdated` on every update.
 - If a source cannot be opened, keep the old values and say so in the pull request.

@@ -45,7 +45,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only. All countries share one 90-day allowance. Monaco, San Marino and Vatican City are counted here because they have open borders with the Schengen Area.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only. All countries share one 90-day allowance. Monaco, San Marino and Vatican City are counted here because they have open borders with the Schengen Area.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -60,6 +61,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -73,7 +75,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Biometric passport only. Reached through Spain or France, so the trip there also uses Schengen days.",
+      "condition": "Also uses Schengen days",
+      "conditionDetails": "Biometric passport only. Reached through Spain or France, so the trip there also uses Schengen days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -88,6 +91,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -102,6 +106,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -116,6 +121,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -130,6 +136,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -144,20 +151,7 @@
       "daysAllowed": 28,
       "windowDays": null,
       "condition": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "belarus",
-      "name": "Belarus",
-      "countryCodes": [
-        "BY"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": "Registration is needed for stays over 30 days.",
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -171,7 +165,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -185,7 +180,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 30,
       "windowDays": 60,
-      "condition": "The official rule is 30 days within 2 months from the first entry.",
+      "condition": "Period is 2 calendar months",
+      "conditionDetails": "The official rule is 30 days within 2 months from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -199,7 +195,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Tourism and business only.",
+      "condition": null,
+      "conditionDetails": "Tourism and business only.",
       "sourceUrl": "https://www.gov.br/cbpf/pt-br/pesquisa-e-desenvolvimento/capacitacao-institucional-pci/legislacao/vistos_-_ministerio_das_relacoes_exterior.pdf/@@display-file/file",
       "lastChecked": "2026-12-24"
     },
@@ -214,6 +211,7 @@
       "daysAllowed": 30,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -228,6 +226,7 @@
       "daysAllowed": 90,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -242,6 +241,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -255,7 +255,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Passport must be valid for 3 months after the planned departure.",
+      "condition": null,
+      "conditionDetails": "Passport must be valid for 3 months after the planned departure.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -269,7 +270,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only. Not in the Schengen Area as of the last check, so its days are counted separately.",
+      "condition": "Counted apart from Schengen",
+      "conditionDetails": "Biometric passport only. Not in the Schengen Area as of the last check, so its days are counted separately.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -284,6 +286,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -297,7 +300,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "A tourist card is needed, issued online or on arrival.",
+      "condition": null,
+      "conditionDetails": "A tourist card is needed, issued online or on arrival.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -311,7 +315,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Can be extended by 90 days within one year of the first entry.",
+      "condition": null,
+      "conditionDetails": "Can be extended by 90 days within one year of the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -325,7 +330,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only. An e-visa is also available. A free permit issued at Sharm El Sheikh airport covers South Sinai only, up to 14 days.",
+      "condition": null,
+      "conditionDetails": "Tourism only. An e-visa is also available. A free permit issued at Sharm El Sheikh airport covers South Sinai only, up to 14 days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -339,7 +345,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -353,7 +360,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -368,6 +376,7 @@
       "daysAllowed": 120,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -381,7 +390,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -395,7 +405,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -409,7 +420,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 365,
       "windowDays": null,
-      "condition": "Set by Georgian law (Government Resolution 255, amended by Resolution 98 of 2 April 2025). Ukraine's foreign ministry still lists a shorter limit of 90 days in 180.",
+      "condition": null,
+      "conditionDetails": "Set by Georgian law (Government Resolution 255, amended by Resolution 98 of 2 April 2025). Ukraine's foreign ministry still lists a shorter limit of 90 days in 180.",
       "sourceUrl": "https://matsne.gov.ge/ka/document/view/6463219",
       "lastChecked": "2026-12-24"
     },
@@ -423,7 +435,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Passport must be valid for at least 6 months from entry.",
+      "condition": null,
+      "conditionDetails": "Passport must be valid for at least 6 months from entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -437,7 +450,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -451,7 +465,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -465,7 +480,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -479,7 +495,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -494,6 +511,7 @@
       "daysAllowed": 14,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
       "lastChecked": "2026-12-24"
     },
@@ -507,7 +525,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "The 30-day e-visa runs from the first entry, so leaving and returning on the same visa does not restart it.",
+      "condition": "Re-entry doesn't add days",
+      "conditionDetails": "The 30-day e-visa runs from the first entry, so leaving and returning on the same visa does not restart it.",
       "sourceUrl": "https://indianvisaonline.gov.in/evisa/tvoa.html",
       "lastChecked": "2026-12-24"
     },
@@ -521,21 +540,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Can be extended once by 30 days. Passport must be valid for at least 6 months.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "iran",
-      "name": "Iran",
-      "countryCodes": [
-        "IR"
-      ],
-      "entryType": "e_visa",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Can be extended once by 30 days. Passport must be valid for at least 6 months.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -549,7 +555,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Temporary measure linked to the war in Ukraine, with no published end date. Ukraine's foreign ministry page still lists a visa requirement.",
+      "condition": null,
+      "conditionDetails": "Temporary measure linked to the war in Ukraine, with no published end date. Ukraine's foreign ministry page still lists a visa requirement.",
       "sourceUrl": "https://api.ireland.ie/en/kyiv/visas/",
       "lastChecked": "2026-12-24"
     },
@@ -563,7 +570,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The online ETA-IL permit is needed before travel.",
+      "condition": "ETA-IL permit needed",
+      "conditionDetails": "The online ETA-IL permit is needed before travel.",
       "sourceUrl": "https://zakon.rada.gov.ua/cgi-bin/laws/main.cgi?nreg=376_042",
       "lastChecked": "2026-12-24"
     },
@@ -577,7 +585,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism and cultural exchange only.",
+      "condition": null,
+      "conditionDetails": "Tourism and cultural exchange only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -591,7 +600,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The 180 days run from the first entry.",
+      "condition": null,
+      "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -605,7 +615,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only. Also issued on arrival at Kuwait airport.",
+      "condition": null,
+      "conditionDetails": "Tourism only. Also issued on arrival at Kuwait airport.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -619,7 +630,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The 180 days run from entry.",
+      "condition": null,
+      "conditionDetails": "The 180 days run from entry.",
       "sourceUrl": "https://www.gov.kg/ru/npa/s/4495",
       "lastChecked": "2026-12-24"
     },
@@ -633,7 +645,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only. The official limit is 1 month.",
+      "condition": null,
+      "conditionDetails": "Tourism only. The official limit is 1 month.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -648,6 +661,7 @@
       "daysAllowed": 30,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -661,7 +675,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "The online Malaysia Digital Arrival Card is needed before arrival. Passport must be valid for more than 6 months.",
+      "condition": "Online arrival card needed",
+      "conditionDetails": "The online Malaysia Digital Arrival Card is needed before arrival. Passport must be valid for more than 6 months.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -675,7 +690,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Can be extended up to 90 days from arrival.",
+      "condition": null,
+      "conditionDetails": "Can be extended up to 90 days from arrival.",
       "sourceUrl": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17",
       "lastChecked": "2026-12-24"
     },
@@ -690,6 +706,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -703,7 +720,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -718,6 +736,7 @@
       "daysAllowed": 90,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -731,7 +750,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -745,7 +765,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 180,
       "windowDays": null,
-      "condition": "Tourism or business. The online permit must be approved before travel.",
+      "condition": "Online permit needed",
+      "conditionDetails": "Tourism or business. The online permit must be approved before travel.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -760,6 +781,7 @@
       "daysAllowed": 30,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -773,7 +795,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The 180 days run from the first entry.",
+      "condition": null,
+      "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -787,7 +810,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Documents proving the purpose of the trip are needed. Mongolia's consular site asks for an official invitation.",
+      "condition": null,
+      "conditionDetails": "Documents proving the purpose of the trip are needed. Mongolia's consular site asks for an official invitation.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -801,7 +825,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The 180 days run from the first entry.",
+      "condition": null,
+      "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -815,7 +840,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -829,7 +855,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 365,
-      "condition": "The official rule is up to 90 days in a calendar year.",
+      "condition": "Period is a calendar year",
+      "conditionDetails": "The official rule is up to 90 days in a calendar year.",
       "sourceUrl": "https://eservices.mhaiss.gov.na/form/FactSheetVisaRequirementstoNamibia.pdf",
       "lastChecked": "2026-12-24"
     },
@@ -843,7 +870,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Visas are sold for 15, 30 or 90 days, so the limit is the visa you buy.",
+      "condition": "Limit is the visa you buy",
+      "conditionDetails": "Visas are sold for 15, 30 or 90 days, so the limit is the visa you buy.",
       "sourceUrl": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
       "lastChecked": "2026-12-24"
     },
@@ -857,7 +885,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -871,7 +900,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -886,6 +916,7 @@
       "daysAllowed": 14,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://www.fm.gov.om/en/entry-visa/",
       "lastChecked": "2026-12-24"
     },
@@ -899,7 +930,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Tourism and other unpaid visits only.",
+      "condition": null,
+      "conditionDetails": "Tourism and other unpaid visits only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -913,7 +945,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "The official rule is 90 days within 6 months from entry.",
+      "condition": "Period is 6 calendar months",
+      "conditionDetails": "The official rule is 90 days within 6 months from entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -927,7 +960,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Passport must be valid for at least 6 months from entry. Up to 183 days with documents proving a tourist trip.",
+      "condition": null,
+      "conditionDetails": "Passport must be valid for at least 6 months from entry. Up to 183 days with documents proving a tourist trip.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -942,6 +976,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -955,7 +990,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -969,7 +1005,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -983,7 +1020,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -998,6 +1036,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1011,7 +1050,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1025,7 +1065,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1040,6 +1081,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1053,7 +1095,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 365,
-      "condition": "The e-visa is valid for one year and allows 90 days in total.",
+      "condition": null,
+      "conditionDetails": "The e-visa is valid for one year and allows 90 days in total.",
       "sourceUrl": "https://visa.visitsaudi.com/",
       "lastChecked": "2026-12-24"
     },
@@ -1067,7 +1110,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "A return ticket and a yellow fever certificate are needed.",
+      "condition": null,
+      "conditionDetails": "A return ticket and a yellow fever certificate are needed.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1082,6 +1126,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1095,7 +1140,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1109,7 +1155,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1123,7 +1170,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Can be extended in Colombo by 2 months.",
+      "condition": null,
+      "conditionDetails": "Can be extended in Colombo by 2 months.",
       "sourceUrl": "https://abudhabi.embassy.gov.lk/consular-services/tourist-visa-to-sri-lanka/",
       "lastChecked": "2026-12-24"
     },
@@ -1138,6 +1186,7 @@
       "daysAllowed": 90,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1151,7 +1200,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only. Visa-free entry by land is generally limited to two times per calendar year.",
+      "condition": "2 land entries per year",
+      "conditionDetails": "Tourism only. Visa-free entry by land is generally limited to two times per calendar year.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1166,6 +1216,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1180,6 +1231,7 @@
       "daysAllowed": 30,
       "windowDays": null,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1193,7 +1245,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "Can be extended by 90 days.",
+      "condition": null,
+      "conditionDetails": "Can be extended by 90 days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1208,6 +1261,7 @@
       "daysAllowed": 90,
       "windowDays": 180,
       "condition": null,
+      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1221,7 +1275,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Tourism only.",
+      "condition": null,
+      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1235,7 +1290,8 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": "The e-visa is valid for up to 90 days, so the stay must end before it expires.",
+      "condition": "Leave before e-visa expires",
+      "conditionDetails": "The e-visa is valid for up to 90 days, so the stay must end before it expires.",
       "sourceUrl": "https://vietnam.travel/index.php/plan-your-trip/visa-requirements",
       "lastChecked": "2026-12-24"
     },
@@ -1249,7 +1305,8 @@
       "ruleType": "rolling_window",
       "daysAllowed": 90,
       "windowDays": 180,
-      "condition": "Biometric passport only.",
+      "condition": null,
+      "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     }

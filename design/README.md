@@ -14,10 +14,18 @@ Build these from the spec:
 | "Turn on" in the location notice (US 1 AC 5) | iOS shows its permission prompt only once. After a refusal, open the app's page in iPhone Settings |
 | Location never allowed (US 1 AC 5) | The prototype always knows a current country. Show only the "Turn on location" notice and the list |
 | New entry straight after leaving (Rule 2) | `Engine.current` joins stays that touch, so a visa run does not restart the count. Follow Rule 2 |
-| Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Mention that days already spent in the current country count too. The card text is enough, with no separate prompt |
-| Extra conditions | Many are longer than one line. Let the text wrap |
-| Flags | The prototype draws 9. The list has 87 areas, so use a complete set |
-| Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and hides the town in Trips. Let it wrap |
+| Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Use the help text from the spec under the page title. A small card on Days left leads there until the first past trip, and can be closed |
+| Extra conditions | Show the row only when the area has a condition. The list keeps each one short enough for one row |
+| Flags | The prototype draws 9. The list has 85 areas, so use a complete set. The app uses circle-flags (MIT licence, see `VisaDays/ThirdPartyNotices.txt`) |
+| Town | The prototype shows it next to the country. Put it on its own row under the country, in Trips and in Past trips |
+| Trip dates | The prototype shortens dates within one month. Always show the month in both dates, see US 2 AC 1 |
+| Single dates | The prototype shows "07 Jan 2027". Leave out the zero: "7 Jan 2027" |
+| Reminder at 0 days | The prototype shows one. There are only two reminders: 14 and 7 days left |
+| Undo message | The prototype shows it in white. Make it gray with light text |
+| Navigation | The prototype has two text tabs and a white plus. Use three icons without text (Days left, Trips, Past trips) in a dark glass bar, and a round dark glass plus next to it. Each icon needs a VoiceOver label |
+| Past trips | The prototype shows them in a card at the bottom of the dashboard. They have their own page, with a short text under the title. The "Add past trip" button is there only while the page is empty |
+| Page titles | The prototype has none on the dashboard. Every page has one, with a small gray help text under it (see "Navigation" in the spec) |
+| Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields
 

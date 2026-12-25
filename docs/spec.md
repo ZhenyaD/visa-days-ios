@@ -14,16 +14,26 @@ iOS
 
 **User Activities:**
 
-1. Dashboard:
+1. Days left (the dashboard):
 - View the current number of visa-free days in selected countries.
 - Add countries to the list.
 - Remove countries from the list.
-- Add, edit and delete past trips to correct the current number of visa-free days left (low priority, usually done once after installing the app).
 
 2. Future trips:
 - Create future trips to view future visa-free days.
 - Edit future trips.
 - Delete future trips.
+
+3. Past trips:
+- Add, edit and delete past trips to correct the current number of visa-free days left (low priority, usually done once after installing the app).
+
+**Navigation:**  
+Three pages: Days left (the dashboard), Trips (future trips) and Past trips. The bar at the bottom shows an icon for each page without text, and the page title says where the user is. The plus button next to the bar adds what the open page lists: a country, a future trip or a past trip.
+
+Each page has a small gray help text under the title, two rows at most:
+- Days left: "Tap + to add a country and see how many visa-free days you have left there."
+- Trips: "Tap + to plan a trip. The app checks that you have enough days for it."
+- Past trips: "Add recent trips once. After that, the app counts days left on its own while location is on."
 
 **Permissions the app will require:**
 - User location: the permission message explains that it is needed to count visa-free days automatically
@@ -47,8 +57,8 @@ Then display the selected country in the tracker with:
 - current country/area highlighted and displayed at the top
 - number of visa-free days allowed
 - number of visa-free days used
-- number of visa-free days left (for the current country/area: days left after today; for the others: how many days in a row the user could stay if they entered today)
-- "must leave by" date, only for the current country/area, in the following format: dd mmm yyyy (e.g. 24 Mar 2027)
+- number of visa-free days left (for the current country/area: days left after today; for the others: days allowed minus days used, so the number grows by one each time an old day drops out of the period)
+- "must leave by" date, only for the current country/area, in the following format: d mmm yyyy, without a leading zero (e.g. 7 Jan 2027). All dates in the app use it
 - progress bar showing the days left: full at the maximum, empty at 0 (red - 7 days left or fewer, amber - 8 to 14 days left, green - the rest)
 
 And "must leave by" is the last legal day: on that day the user sees 0 days left, and from the next day the user sees 0 days left and "Limit exceeded"  
@@ -60,7 +70,9 @@ And the app checks the user's location once a day to determine the current count
 And the app uses the list to determine available visa-free days - the list will be created by an AI agent based on reliable sources (government or embassy websites) and updated monthly for the Ukrainian passport only  
 And the user sees that all visa-free days apply only to the Ukrainian passport  
 And the list holds only countries/areas whose limit is confirmed by an official source (government or embassy website)  
-And the country details show, in this order: days allowed, days used, rule (days within a period or days per entry), any extra condition from the official source (e.g. a limit on the number of entries per year), official source link and "last checked" date. If an update fails, the app keeps using the last saved list.
+And the country details show, in this order: days allowed, days used, rule (days within a period or days per entry), condition (optional), official source link and "last checked" date. If an update fails, the app keeps using the last saved list.  
+And the condition is displayed only when it changes the number of days, the period or how often the user can enter (e.g. 2 land entries per year for Thailand), or when an online form or permit is needed before the trip (e.g. Malaysia). Other entry requirements, such as passport validity, are not displayed. It fits in one row  
+And Belarus, Iran and Russia are never in the list
 
 ### AC 2 - Remove a country
 
@@ -76,20 +88,21 @@ Given a user has selected a country whose visa-free days they would like to trac
 When the user adds, edits or deletes a past trip (country, date range)  
 Then the number of days used is calculated from the dates  
 And visa-free days are recalculated on the dashboard and in future trips  
-And past trips are placed at the bottom of the dashboard, so that they do not distract from the number of days left  
+And past trips are on their own page, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And adding past trips, including days already spent in the current country, is the user's responsibility. The text on the past trips card explains this. The app does not ask separately and does not block anything
+And adding past trips, including days already spent in the current country, is the user's responsibility. The help text on the Past trips page says to add them once. The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
 
 ### AC 4 - Push notifications
 
 Given a user has selected a country whose visa-free days they would like to track  
 And the user has enabled push notifications  
 When the progress bar of the current country reaches:
-- red - 0 days left
 - red - 7 days left
 - amber - 14 days left
 
 Then notify the user about it  
+And a badge "1" is displayed on the app icon until the user opens the app. The user can turn banners, sounds and the badge on or off separately in iPhone Settings  
+And there is no notification below 7 days left, because it is too late to plan the next trip  
 And notifications cover only the current stay, not future trips
 
 ### AC 5 - Location and missed days
@@ -125,6 +138,8 @@ When the user creates a trip by:
 - selecting the date range (the calendar displays the available number of visa-free days based on the "from" date and the selected country)
 
 Then the trip is added to the list in chronological order (closest trip at the top, furthest trip at the bottom)  
+And the town, if entered, is displayed on its own row under the country (the same applies to past trips)  
+And trip dates are always displayed in one format, in future and past trips: 2 Oct – 30 Oct 2027. If the years are different, both are displayed: 26 Dec 2026 – 5 Jan 2027  
 And the user sees the number of days allowed for each trip and the number of days left, considering past trips and the current number of days  
 And if the trip exceeds the available visa-free days, the user sees by how many days and cannot save it  
 And if the trip overlaps with another trip by more than one day, the user sees it and cannot save it (one shared travel day is allowed and counts in both countries/areas), unless the later trips are shifted (see AC 5)
@@ -176,9 +191,10 @@ On every day of a stay, count back the length of the period (180 days for Scheng
 The days allowed and the length of the period come from the list, e.g. 30 in 60 days for Bosnia and Herzegovina.
 
 **Example:**
-- The user stays in Schengen from 01 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
-- On 01 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
+- The user stays in Schengen from 1 Jan 2027 to 31 Mar 2027 = 90 days used, 0 days left. "Must leave by" is 31 Mar 2027.
+- On 1 Jun 2027, Schengen still shows 0 days left. A trip starting on this date cannot be saved.
 - 30 Jun 2027 is the earliest date to return. From this date the user can stay for 90 days in a row, until 27 Sep 2027, because each new day replaces an old one that drops out of the 180-day period.
+- While the user is not in Schengen, the Days left page shows days allowed minus days used: 1 day left on 30 Jun 2027, 2 on 1 Jul 2027, and so on up to 90. An unbroken stay can be longer than this number, never shorter. The trip check and "must leave by" use the exact limit.
 
 ## Rule 2 - Days per entry (e.g. 30 per entry for Thailand)
 
@@ -187,8 +203,8 @@ Each new entry starts a new count of the days allowed. The number comes from the
 Two stays in the same area that follow each other without a gap are one stay, unless the user was in another country between them or saved them as separate future trips. Example: the user leaves Thailand on 30 Mar 2027, visits Laos and returns on 31 Mar 2027. The count restarts, and "must leave by" is 29 Apr 2027.
 
 **Example:**
-- The user enters Thailand on 01 Mar 2027. "Must leave by" is 30 Mar 2027.
-- The user leaves on 30 Mar 2027 and enters again on 02 Apr 2027. The count restarts, and "must leave by" is 01 May 2027.
+- The user enters Thailand on 1 Mar 2027. "Must leave by" is 30 Mar 2027.
+- The user leaves on 30 Mar 2027 and enters again on 2 Apr 2027. The count restarts, and "must leave by" is 1 May 2027.
 - Extra condition for Thailand: visa-free entry by land is generally limited to two times per calendar year.
 
 ## Rule 3 - Travel day
@@ -204,5 +220,5 @@ A day spent in two countries/areas counts in both.
 When future trips are checked, the current stay is assumed to last until the next planned trip starts, but never past the last legal day.
 
 **Example:**
-- The user is in Serbia since 09 Oct 2026, and the next trip starts on 04 Jan 2027. The Serbian stay is counted until 04 Jan 2027, which is 88 days.
-- A trip to Serbia from 03 Mar 2027 to 09 Mar 2027 has 2 days available, so it is 5 days over the limit.
+- The user is in Serbia since 9 Oct 2026, and the next trip starts on 4 Jan 2027. The Serbian stay is counted until 4 Jan 2027, which is 88 days.
+- A trip to Serbia from 3 Mar 2027 to 9 Mar 2027 has 2 days available, so it is 5 days over the limit.
