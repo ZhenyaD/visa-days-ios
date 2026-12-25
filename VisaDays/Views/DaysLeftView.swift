@@ -3,7 +3,7 @@ import VisaDaysCore
 
 struct DaysLeftView: View {
     /// Apple requires a link to the privacy policy inside the app.
-    private static let privacyPolicy = URL(string: "https://zhenyad.github.io/visa-days/privacy.html")!
+    private static let privacyPolicy = URL(string: "https://zhenyad.github.io/visa-days-ios/privacy.html")!
 
     let open: (RootView.Sheet) -> Void
     let showPastTrips: () -> Void
