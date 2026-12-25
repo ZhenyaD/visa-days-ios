@@ -1,0 +1,17 @@
+{
+  "tracked": ["turkey", "schengen", "vietnam", "malaysia", "north-macedonia", "thailand"],
+  "past": [
+    {"id": "11111111-1111-4111-8111-111111111111", "areaID": "schengen", "town": "Barcelona", "from": "2026-09-01", "to": "2026-09-30"},
+    {"id": "22222222-2222-4222-8222-222222222222", "areaID": "north-macedonia", "town": "Ohrid", "from": "2026-10-01", "to": "2026-10-20"},
+    {"id": "33333333-3333-4333-8333-333333333333", "areaID": "georgia", "town": "Tbilisi", "from": "2026-10-21", "to": "2026-11-19"}
+  ],
+  "trips": [
+    {"id": "44444444-4444-4444-8444-444444444444", "areaID": "schengen", "town": "Lisbon", "from": "2027-01-20", "to": "2027-02-28"},
+    {"id": "55555555-5555-4555-8555-555555555555", "areaID": "vietnam", "town": "Da Nang", "from": "2027-03-01", "to": "2027-04-20"},
+    {"id": "66666666-6666-4666-8666-666666666666", "areaID": "malaysia", "town": "Kuala Lumpur", "from": "2027-04-21", "to": "2027-05-10"},
+    {"id": "77777777-7777-4777-8777-777777777777", "areaID": "turkey", "town": "Izmir", "from": "2027-05-11", "to": "2027-06-10"}
+  ],
+  "presence": {"countryCode": "TR", "from": "2026-11-20", "lastSeen": "2026-12-25"},
+  "pendingFixes": [],
+  "plannedReminders": {}
+}
