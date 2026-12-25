@@ -2,7 +2,7 @@
 
 An iOS app that counts the visa-free days left in each country or area and helps plan future trips. It is made for digital nomads travelling with a Ukrainian passport.
 
-**Status:** specification and design done. The first version of the app is being built and tested.
+**Status:** version 1 is built and tested on a real iPhone. Next: TestFlight and the App Store.
 
 ## What version 1 does
 
@@ -18,8 +18,8 @@ The full requirements, counting rules and worked examples are in the [product sp
 
 - [x] Product spec
 - [x] Design in Claude Design
-- [ ] App build in SwiftUI with Claude Code
-- [ ] Testing on a real iPhone
+- [x] App build in SwiftUI with Claude Code
+- [x] Testing on a real iPhone
 - [ ] TestFlight
 - [ ] App Store
 
