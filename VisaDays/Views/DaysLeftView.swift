@@ -2,6 +2,9 @@ import SwiftUI
 import VisaDaysCore
 
 struct DaysLeftView: View {
+    /// Apple requires a link to the privacy policy inside the app.
+    private static let privacyPolicy = URL(string: "https://zhenyad.github.io/visa-days/privacy.html")!
+
     let open: (RootView.Sheet) -> Void
     let showPastTrips: () -> Void
 
@@ -56,11 +59,20 @@ struct DaysLeftView: View {
                 }
             }
 
-            Text("Visa-free days for the Ukrainian passport only.\nRules checked \(model.list.lastUpdated.fullText).")
-                .font(.footnote)
-                .foregroundStyle(Theme.mute)
-                .padding(.vertical, 24)
-                .plainRow()
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Visa-free days for the Ukrainian passport only.\nRules checked \(model.list.lastUpdated.fullText).")
+                Link(destination: Self.privacyPolicy) {
+                    Text("Privacy policy")
+                        .underline()
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(Theme.mute)
+            .padding(.top, 24)
+            .padding(.bottom, 12)
+            .plainRow()
         }
         .plainList()
     }

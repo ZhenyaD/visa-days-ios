@@ -1,9 +1,9 @@
 import Foundation
 import VisaDaysCore
 
-/// The list of areas: the copy inside the app, replaced by a newer one from GitHub when there is one.
+/// The list of areas: the copy inside the app, replaced by a newer one from the public website when there is one.
 struct AreaListSource {
-    private static let remote = URL(string: "https://raw.githubusercontent.com/ZhenyaD/visa-days-ios/main/data/visa-free-areas.json")!
+    private static let remote = URL(string: "https://zhenyad.github.io/visa-days/visa-free-areas.json")!
     private static let lastCheckKey = "areaListLastCheck"
     private static let checkInterval: TimeInterval = 86_400
 
