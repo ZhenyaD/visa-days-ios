@@ -24,9 +24,12 @@ struct AreaDetailView: View {
                         .font(.title3)
                         .padding(.top, 10)
                         .padding(.bottom, 22)
-                    line("Days allowed", "\(area.daysAllowed)")
+                    line("Days allowed", "\(stay?.allowed ?? area.daysAllowed)")
                     line("Days used", "\(stay?.used ?? allowance.used)")
                     line("Rule", area.ruleText)
+                    if stay?.hasVisa == true {
+                        line("Electronic visa", "This stay only")
+                    }
                     if let condition = area.condition {
                         line("Condition", condition)
                     }

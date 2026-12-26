@@ -7,7 +7,12 @@ struct TripEditorView: View {
         case from, to
     }
 
+    private enum Field {
+        case town, visaDays
+    }
+
     private static let townLimit = 40
+    private static let visaDigits = 3
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -15,7 +20,7 @@ struct TripEditorView: View {
     @State private var editedEnd = End.from
     @State private var month: CalendarMonth?
     @State private var isPicking = false
-    @FocusState private var isTownFocused: Bool
+    @FocusState private var focus: Field?
 
     init(form: TripForm) {
         _form = State(initialValue: form)
@@ -50,6 +55,7 @@ struct TripEditorView: View {
                 VStack(spacing: 0) {
                     countryField
                     townField
+                    if form.offersVisa(in: model.list) { visaFields }
                     HStack(spacing: 8) {
                         dateBox("From", form.from, .from)
                         dateBox("To", form.to, .to)
@@ -98,10 +104,37 @@ struct TripEditorView: View {
                 .fontWeight(.medium)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
-                .focused($isTownFocused)
+                .focused($focus, equals: .town)
                 .onChange(of: form.town) { _, town in
                     if town.count > Self.townLimit { form.town = String(town.prefix(Self.townLimit)) }
                 }
+        }
+    }
+
+    @ViewBuilder
+    private var visaFields: some View {
+        Toggle(isOn: $form.hasVisa) {
+            Text("Electronic visa").font(.subheadline).foregroundStyle(Theme.mute)
+        }
+        .tint(Theme.green)
+        .padding(.trailing, 2)
+        .frame(minHeight: 54)
+        .overlay(alignment: .bottom) { Theme.line.frame(height: 1) }
+        .onChange(of: form.hasVisa) { _, hasVisa in
+            focus = hasVisa ? .visaDays : nil
+        }
+        if form.hasVisa {
+            field("Days allowed") {
+                TextField("Days allowed", text: $form.visaText, prompt: Text("For example, 60").foregroundStyle(Theme.mute))
+                    .fontWeight(.medium)
+                    .keyboardType(.numberPad)
+                    .focused($focus, equals: .visaDays)
+                    .onChange(of: form.visaText) { _, text in
+                        // Also reads digits of other scripts.
+                        let digits = text.compactMap(\.wholeNumberValue).filter { $0 < 10 }.map(String.init).joined()
+                        form.visaText = String(digits.prefix(Self.visaDigits))
+                    }
+            }
         }
     }
 
@@ -122,7 +155,7 @@ struct TripEditorView: View {
 
     private func dateBox(_ label: String, _ day: Day?, _ end: End) -> some View {
         Button {
-            isTownFocused = false
+            focus = nil
             editedEnd = end
             if let day { month = CalendarMonth(day) }
         } label: {
@@ -141,7 +174,7 @@ struct TripEditorView: View {
     }
 
     private func select(_ day: Day) {
-        isTownFocused = false
+        focus = nil
         // Stay on the visible month after the first tap.
         month = CalendarMonth(day)
         if editedEnd == .to, let from = form.from, day >= from {

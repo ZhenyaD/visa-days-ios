@@ -136,6 +136,7 @@ Given a user has selected a country whose visa-free days they would like to trac
 When the user creates a trip by:
 - selecting the country name
 - entering the town name (optional)
+- switching on "Electronic visa" and entering the days it allows (optional, see AC 6)
 - selecting the date range (the calendar displays the available number of visa-free days based on the "from" date and the selected country)
 
 Then the trip is added to the list in chronological order (closest trip at the top, furthest trip at the bottom)  
@@ -151,6 +152,7 @@ Given a user has created a trip
 When the user edits the trip by:
 - selecting the country name
 - entering the town name (optional)
+- switching "Electronic visa" on or off and changing the days it allows (optional, see AC 6)
 - selecting the date range (the calendar displays the available number of visa-free days based on the "from" date and the selected country)
 
 Then the trip can be saved and the number of days is updated  
@@ -180,6 +182,18 @@ And the next trip starts on the day this trip ends (one shared travel day)
 And all later trips move by the same number of days, so their lengths and the gaps between them stay the same  
 And the user can undo it  
 And it is not offered if the trip exceeds its own limit or overlaps with an earlier trip
+
+### AC 6 - Electronic visa
+
+Given a user creates or edits a future trip to a country/area with a number of days per entry (e.g. Thailand)  
+When the user switches on "Electronic visa" below the town and enters the days it allows (e.g. 60)  
+Then this number replaces the visa-free days for this trip only (60 in total, not 30 + 60)  
+And after arrival the current stay uses the same number: days left, "must leave by", progress bar and notifications (see Rule 5)  
+And everywhere else the visa-free days are displayed, also for the next trip to the same country/area  
+And the switch is off by default, and it is not offered for past trips or for countries/areas with a number of days within a period (e.g. 90 in 180 days)  
+And the trip cannot be saved while the switch is on and the number is empty or 0  
+And changing the country switches it off, because a visa is for one country  
+And the app does not store visa types and does not check the entered number
 
 ---
 
@@ -223,3 +237,13 @@ When future trips are checked, the current stay is assumed to last until the nex
 **Example:**
 - The user is in Serbia since 9 Oct 2026, and the next trip starts on 4 Jan 2027. The Serbian stay is counted until 4 Jan 2027, which is 88 days.
 - A trip to Serbia from 3 Mar 2027 to 9 Mar 2027 has 2 days available, so it is 5 days over the limit.
+
+## Rule 5 - Electronic visa
+
+The days of an electronic visa count from the actual day of entry. The current stay uses the visa if the user arrives up to 7 days before the planned trip, or later during it. The visa stays valid for the stay if the user remains longer than planned.
+
+A visa covers one entry. If the user leaves and comes back during the same trip, the new stay is visa-free.
+
+**Example:**
+- A trip to Thailand from 1 Mar 2027 with 60 days can last until 29 Apr 2027. If the user arrives on 27 Feb 2027 instead, "must leave by" is 27 Apr 2027.
+- The next trip to Thailand has 30 days again.

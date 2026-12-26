@@ -8,8 +8,8 @@ func day(_ text: String) -> Day {
     return Day(year: Int(parts[2])!, month: months.firstIndex(of: String(parts[1]))! + 1, day: Int(parts[0])!)
 }
 
-func trip(_ area: String, _ from: String, _ to: String, town: String = "") -> Trip {
-    Trip(areaID: area, town: town, from: day(from), to: day(to))
+func trip(_ area: String, _ from: String, _ to: String, town: String = "", visaDays: Int? = nil) -> Trip {
+    Trip(areaID: area, town: town, from: day(from), to: day(to), visaDays: visaDays)
 }
 
 func here(_ country: String, since from: String, elsewhereUntil: String? = nil) -> Presence {

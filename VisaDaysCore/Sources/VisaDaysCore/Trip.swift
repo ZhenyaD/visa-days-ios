@@ -7,13 +7,17 @@ public struct Trip: Codable, Identifiable, Hashable, Sendable {
     public var town: String
     public var from: Day
     public var to: Day
+    /// Days allowed by an electronic visa. Replaces the days allowed per entry, for this trip only.
+    /// Nil for a visa-free trip.
+    public var visaDays: Int?
 
-    public init(id: UUID = UUID(), areaID: String, town: String = "", from: Day, to: Day) {
+    public init(id: UUID = UUID(), areaID: String, town: String = "", from: Day, to: Day, visaDays: Int? = nil) {
         self.id = id
         self.areaID = areaID
         self.town = town
         self.from = from
         self.to = to
+        self.visaDays = visaDays
     }
 
     public var length: Int { to - from + 1 }

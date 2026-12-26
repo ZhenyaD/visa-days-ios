@@ -179,11 +179,11 @@ private struct CurrentAreaView: View {
                 .foregroundStyle(stay.exceeded ? Theme.red : Theme.mute)
             }
             .padding(.bottom, 6)
-            DaysBar(left: stay.left, allowed: area.daysAllowed, height: 10)
+            DaysBar(left: stay.left, allowed: stay.allowed, height: 10)
             HStack(alignment: .top) {
                 fact("Must leave by", stay.leaveBy.fullText, .leading)
                 Spacer()
-                fact("Days used", "\(stay.used) of \(area.daysAllowed)", .trailing)
+                fact("Days used", "\(stay.used) of \(stay.allowed)", .trailing)
             }
             .padding(.top, 18)
         }
