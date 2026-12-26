@@ -6,9 +6,12 @@ public struct CurrentStay: Equatable, Sendable {
     /// The last legal day.
     public let leaveBy: Day
     public let used: Int
+    /// The days allowed for this stay: the area's own number, or the one from an electronic visa.
+    public let allowed: Int
     /// Days left after today.
     public let left: Int
     public let exceeded: Bool
+    public let hasVisa: Bool
 }
 
 /// An area the user is not in.
@@ -25,16 +28,18 @@ public struct TripDraft: Equatable, Sendable {
     public var areaID: String
     public var from: Day
     public var to: Day?
+    public var visaDays: Int?
 
-    public init(id: UUID, areaID: String, from: Day, to: Day?) {
+    public init(id: UUID, areaID: String, from: Day, to: Day?, visaDays: Int? = nil) {
         self.id = id
         self.areaID = areaID
         self.from = from
         self.to = to
+        self.visaDays = visaDays
     }
 
     public init(_ trip: Trip) {
-        self.init(id: trip.id, areaID: trip.areaID, from: trip.from, to: trip.to)
+        self.init(id: trip.id, areaID: trip.areaID, from: trip.from, to: trip.to, visaDays: trip.visaDays)
     }
 }
 
@@ -76,6 +81,9 @@ public struct ShiftPlan: Equatable, Sendable {
 
 /// Everything known about the user's days at one moment. Answers all questions the screens ask.
 public struct Ledger: Sendable {
+    /// How many days before a planned trip the user can arrive and still be on that trip.
+    static let earlyArrival = 7
+
     public let today: Day
     public let list: AreaList
     public let past: [Trip]
@@ -102,12 +110,15 @@ public struct Ledger: Sendable {
 
     // MARK: Today
 
-    public var currentStay: CurrentStay? {
+    public var currentStay: CurrentStay? { currentStay(planned: trips) }
+
+    private func currentStay(planned: [Trip]) -> CurrentStay? {
         guard let area = currentArea, let presence else { return nil }
         let arrival = min(presence.from, today)
         let start: Day
         let leaveBy: Day
         let used: Int
+        var visaDays: Int?
         if let window = area.window {
             let days = Counting.days(in: pastRanges(area) + [arrival...today])
             var first = arrival
@@ -117,13 +128,32 @@ public struct Ledger: Sendable {
             used = Counting.used(on: today, days: days, window: window)
         } else {
             start = entryDay(area, arrival: arrival, elsewhereUntil: presence.elsewhereUntil)
-            leaveBy = start + area.daysAllowed - 1
+            visaDays = visa(in: area, entry: start, planned: planned)
+            leaveBy = start + (visaDays ?? area.daysAllowed) - 1
             used = today - start + 1
         }
         return CurrentStay(
-            start: start, leaveBy: leaveBy, used: used,
-            left: max(0, leaveBy - today), exceeded: today > leaveBy
+            start: start, leaveBy: leaveBy, used: used, allowed: visaDays ?? area.daysAllowed,
+            left: max(0, leaveBy - today), exceeded: today > leaveBy, hasVisa: visaDays != nil
         )
+    }
+
+    /// The electronic visa of the stay that began on `entry`. It comes from the planned trip.
+    /// A visa covers one entry, so coming back during the same trip is visa-free again.
+    private func visa(in area: VisaArea, entry: Day, planned: [Trip]) -> Int? {
+        guard let trip = plannedTrip(in: area, entry: entry, planned: planned), let days = trip.visaDays else { return nil }
+        let isUsed = past.contains {
+            $0.areaID == area.id && $0.from < entry
+                && plannedTrip(in: area, entry: $0.from, planned: planned)?.id == trip.id
+        }
+        return isUsed ? nil : days
+    }
+
+    /// The planned trip that an entry belongs to. The user can arrive a little early, or late.
+    private func plannedTrip(in area: VisaArea, entry: Day, planned: [Trip]) -> Trip? {
+        planned
+            .filter { $0.areaID == area.id && $0.from <= entry + Self.earlyArrival && $0.to >= entry }
+            .min { abs($0.from - entry) < abs($1.from - entry) }
     }
 
     public func allowance(in area: VisaArea) -> Allowance {
@@ -151,14 +181,26 @@ public struct Ledger: Sendable {
     public func check(_ draft: TripDraft) -> TripCheck? {
         guard let area = list.area(id: draft.areaID) else { return nil }
         let others = upcoming.filter { $0.id != draft.id }
-        let stay = projectedStay(with: others + [Trip(id: draft.id, areaID: draft.areaID, from: draft.from, to: draft.to ?? draft.from)])
+        let edited = Trip(
+            id: draft.id, areaID: draft.areaID, from: draft.from, to: draft.to ?? draft.from, visaDays: draft.visaDays
+        )
+        let planned = trips.filter { $0.id != draft.id } + [edited]
+        let current = currentStay(planned: planned)
+        let stay = projectedStay(current, with: others + [edited])
         let from = firstCountedDay(of: draft, stay: stay)
 
+        // A visa needs a new entry, unless the user is already on this trip.
+        let needsNewEntry = draft.visaDays != nil && current.map {
+            plannedTrip(in: area, entry: $0.start, planned: planned)?.id != draft.id
+        } ?? true
+
         let allowed: Int
-        if let stay, area.window == nil, stay.areaID == area.id, from <= stay.to + 1,
+        if let stay, let current, area.window == nil, stay.areaID == area.id, from <= stay.to + 1, !needsNewEntry,
            !others.contains(where: { $0.from <= from && $0.to <= from }) {
             // The trip continues the current stay, so it is not a new entry.
-            allowed = max(0, stay.from + area.daysAllowed - from)
+            allowed = max(0, stay.from + current.allowed - from)
+        } else if area.window == nil, let visaDays = draft.visaDays {
+            allowed = visaDays
         } else {
             var ranges = pastRanges(area)
             if let stay, stay.areaID == area.id { ranges.append(stay.from...stay.to) }
@@ -196,8 +238,8 @@ public struct Ledger: Sendable {
     }
 
     /// Rule 4. The current stay lasts until the next planned trip, but never past the last legal day.
-    private func projectedStay(with trips: [Trip]) -> Trip? {
-        guard let area = currentArea, let stay = currentStay else { return nil }
+    private func projectedStay(_ stay: CurrentStay?, with trips: [Trip]) -> Trip? {
+        guard let area = currentArea, let stay else { return nil }
         let active = trips.first { $0.areaID == area.id && $0.from <= today && $0.to >= today }
         let next = trips.map(\.from).filter { $0 >= today }.min()
         let until = active?.to ?? next ?? today

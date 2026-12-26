@@ -10,8 +10,16 @@ struct TripForm {
     let id: UUID
     let kind: Kind
     let isNew: Bool
-    var areaID: String?
+    var areaID: String? {
+        // A visa is for one country.
+        didSet { if areaID != oldValue { hasVisa = false } }
+    }
     var town = ""
+    var hasVisa = false {
+        didSet { if !hasVisa { visaText = "" } }
+    }
+    /// The days allowed by the visa, as typed.
+    var visaText = ""
     var from: Day?
     var to: Day?
 
@@ -29,17 +37,30 @@ struct TripForm {
         town = trip.town
         from = trip.from
         to = trip.to
+        hasVisa = trip.visaDays != nil
+        visaText = trip.visaDays.map(String.init) ?? ""
+    }
+
+    var visaDays: Int? {
+        guard kind == .future, hasVisa, let days = Int(visaText), days > 0 else { return nil }
+        return days
+    }
+
+    /// Only for future trips to areas that count days per entry. Elsewhere it depends on the visa
+    /// whether its days use up the visa-free ones.
+    func offersVisa(in list: AreaList) -> Bool {
+        kind == .future && areaID.flatMap { list.area(id: $0) }?.ruleType == .perEntry
     }
 
     var trip: Trip? {
         guard let areaID, let from, let to else { return nil }
-        return Trip(id: id, areaID: areaID, town: town.trimmingCharacters(in: .whitespaces), from: from, to: to)
+        return Trip(id: id, areaID: areaID, town: town.trimmingCharacters(in: .whitespaces), from: from, to: to, visaDays: visaDays)
     }
 
     /// Nil for past trips, which have no limit, and until a country and a first day are chosen.
     func check(in ledger: Ledger) -> TripCheck? {
         guard kind == .future, let areaID, let from else { return nil }
-        return ledger.check(TripDraft(id: id, areaID: areaID, from: from, to: to))
+        return ledger.check(TripDraft(id: id, areaID: areaID, from: from, to: to, visaDays: visaDays))
     }
 }
 
@@ -55,6 +76,11 @@ struct TripVerdict {
     init(form: TripForm, check: TripCheck?, ledger: Ledger) {
         guard let areaID = form.areaID, let area = ledger.list.area(id: areaID) else {
             title = "Choose a country"
+            return
+        }
+        if form.hasVisa, form.offersVisa(in: ledger.list), form.visaDays == nil {
+            title = "Enter the days your visa allows"
+            detail = "They replace the \(area.daysAllowed) visa-free days for this trip"
             return
         }
         guard let from = form.from else {
@@ -83,7 +109,7 @@ struct TripVerdict {
         }
 
         func name(_ trip: Trip) -> String { ledger.list.area(id: trip.areaID)?.name ?? "another trip" }
-        let draft = TripDraft(id: form.id, areaID: areaID, from: from, to: to)
+        let draft = TripDraft(id: form.id, areaID: areaID, from: from, to: to, visaDays: form.visaDays)
         let plan = ledger.shiftPlan(for: draft, clashes: check.clashes)
 
         if let clash = check.clashes.first {

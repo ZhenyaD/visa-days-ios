@@ -7,7 +7,7 @@ struct RollingWindowTests {
 
     @Test func ninetyDaysAreUsedOnTheLastLegalDay() {
         let stay = ledger("31 Mar 2027", at: here("DE", since: "01 Jan 2027")).currentStay
-        #expect(stay == CurrentStay(start: day("01 Jan 2027"), leaveBy: day("31 Mar 2027"), used: 90, left: 0, exceeded: false))
+        #expect(stay == CurrentStay(start: day("01 Jan 2027"), leaveBy: day("31 Mar 2027"), used: 90, allowed: 90, left: 0, exceeded: false, hasVisa: false))
     }
 
     @Test func aReturnIsPossibleOnlyWhenOldDaysDropOut() {
@@ -33,7 +33,7 @@ struct RollingWindowTests {
     ])
     func serbiaCountsDownToTheLimit(date: String, used: Int, left: Int, exceeded: Bool) {
         let stay = ledger(date, at: here("RS", since: "09 Oct 2026")).currentStay
-        #expect(stay == CurrentStay(start: day("09 Oct 2026"), leaveBy: day("06 Jan 2027"), used: used, left: left, exceeded: exceeded))
+        #expect(stay == CurrentStay(start: day("09 Oct 2026"), leaveBy: day("06 Jan 2027"), used: used, allowed: 90, left: left, exceeded: exceeded, hasVisa: false))
     }
 
     @Test func aShorterPeriodComesFromTheList() {
