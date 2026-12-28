@@ -41,8 +41,13 @@ struct AreaPicker: View {
                         Text("Nothing found.")
                             .foregroundStyle(Theme.mute)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 24)
+                            .padding(.top, 24)
                     }
+                    Text("Not every country is here. This is a selection for digital nomads, focused on places that are easy to combine on a long trip in Europe, the Middle East, Asia and the Americas. It is based on general feedback from travellers and is not a safety guarantee.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.mute)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 20)
                 }
                 .padding(.horizontal, Theme.margin)
                 .padding(.bottom, 20)

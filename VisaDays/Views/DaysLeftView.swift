@@ -60,7 +60,7 @@ struct DaysLeftView: View {
             }
 
             VStack(alignment: .leading, spacing: 0) {
-                Text("Visa-free days for the Ukrainian passport only.\nRules checked \(model.list.lastUpdated.fullText).")
+                Text("Visa-free days for the Ukrainian passport only.\nList updated \(model.list.lastUpdated.fullText).")
                 Link(destination: Self.privacyPolicy) {
                     Text("Privacy policy")
                         .underline()
@@ -110,7 +110,7 @@ struct DaysLeftView: View {
         VStack(alignment: .leading, spacing: 16) {
             PlaceHeader(flagCode: area?.flagCode ?? countryCode, name: area?.name ?? CountryName.text(countryCode), label: placeLabel)
             Text(area == nil
-                ? "No confirmed visa-free limit for this country. Check the official rules."
+                ? "This country is not in the app's list. Check the official rules."
                 : "Not on your list, so days are not shown.")
                 .foregroundStyle(Theme.mute)
             if let area {

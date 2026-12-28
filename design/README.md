@@ -16,7 +16,7 @@ Build these from the spec:
 | New entry straight after leaving (Rule 2) | `Engine.current` joins stays that touch, so a visa run does not restart the count. Follow Rule 2 |
 | Past trips text (US 1 AC 3) | Do not name 180 days, because some areas use 365. Use the help text from the spec under the page title. A small card on Days left leads there until the first past trip, and can be closed |
 | Extra conditions | Show the row only when the area has a condition. The list keeps each one short enough for one row |
-| Flags | The prototype draws 9. The list has 85 areas, so use a complete set. The app uses circle-flags (MIT licence, see `VisaDays/ThirdPartyNotices.txt`) |
+| Flags | The prototype draws 9. The list has 70 areas, so use a complete set. The app uses circle-flags (MIT licence, see `VisaDays/ThirdPartyNotices.txt`) |
 | Town | The prototype shows it next to the country. Put it on its own row under the country, in Trips and in Past trips |
 | Trip dates | The prototype shortens dates within one month. Always show the month in both dates, see US 2 AC 1 |
 | Single dates | The prototype shows "07 Jan 2027". Leave out the zero: "7 Jan 2027" |
