@@ -6,7 +6,7 @@ An iOS app that counts the visa-free days left in each country or area and helps
 
 ## What version 1 does
 
-- **A selected list:** 70 countries and areas, mainly in Europe, the Middle East, Asia and the Americas. Not every visa-free country is included.
+- **A selected list:** 66 countries and areas, mainly in Europe, the Middle East, Asia and the Americas. Not every visa-free country is included.
 - **Days left:** days used, days left and the "must leave by" date for each area you add.
 - **Future trips:** plan ahead and see whether each trip fits the limit, visa-free or with an electronic visa.
 - **Past trips:** add recent trips once, so the days left are correct.

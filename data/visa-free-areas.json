@@ -126,21 +126,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "azerbaijan",
-      "name": "Azerbaijan",
-      "countryCodes": [
-        "AZ"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": null,
-      "conditionDetails": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "barbados",
       "name": "Barbados",
       "countryCodes": [
@@ -210,21 +195,6 @@
       "ruleType": "per_entry",
       "daysAllowed": 90,
       "windowDays": null,
-      "condition": null,
-      "conditionDetails": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "colombia",
-      "name": "Colombia",
-      "countryCodes": [
-        "CO"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
@@ -422,36 +392,6 @@
       "windowDays": 180,
       "condition": null,
       "conditionDetails": "Biometric passport only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "guatemala",
-      "name": "Guatemala",
-      "countryCodes": [
-        "GT"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "honduras",
-      "name": "Honduras",
-      "countryCodes": [
-        "HN"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },

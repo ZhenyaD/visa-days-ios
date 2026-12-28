@@ -120,7 +120,7 @@ struct DataTests {
     }
 
     @Test func excludedCountriesAreNotInTheList() {
-        for code in ["BY", "IR", "RU", "BN", "SZ", "KZ", "KG", "YT", "MN", "MZ", "NA", "NP", "RW", "SN", "TJ", "TM", "UZ", "HT", "LB"] {
+        for code in ["BY", "IR", "RU", "BN", "SZ", "KZ", "KG", "YT", "MN", "MZ", "NA", "NP", "RW", "SN", "TJ", "TM", "UZ", "HT", "LB", "AZ", "CO", "GT", "HN"] {
             #expect(appList.area(countryCode: code) == nil)
         }
     }
