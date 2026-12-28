@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "passport": "UA",
   "passportName": "Ukrainian passport for travel abroad (biometric)",
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-28",
   "areas": [
     {
       "id": "schengen",
@@ -201,21 +201,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "brunei",
-      "name": "Brunei",
-      "countryCodes": [
-        "BN"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "chile",
       "name": "Chile",
       "countryCodes": [
@@ -351,21 +336,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "eswatini",
-      "name": "Eswatini",
-      "countryCodes": [
-        "SZ"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "fiji",
       "name": "Fiji",
       "countryCodes": [
@@ -460,21 +430,6 @@
       "name": "Guatemala",
       "countryCodes": [
         "GT"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "haiti",
-      "name": "Haiti",
-      "countryCodes": [
-        "HT"
       ],
       "entryType": "visa_free",
       "ruleType": "per_entry",
@@ -591,21 +546,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "kazakhstan",
-      "name": "Kazakhstan",
-      "countryCodes": [
-        "KZ"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": null,
-      "conditionDetails": "The 180 days run from the first entry.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "kuwait",
       "name": "Kuwait",
       "countryCodes": [
@@ -617,36 +557,6 @@
       "windowDays": null,
       "condition": null,
       "conditionDetails": "Tourism only. Also issued on arrival at Kuwait airport.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "kyrgyzstan",
-      "name": "Kyrgyzstan",
-      "countryCodes": [
-        "KG"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": null,
-      "conditionDetails": "The 180 days run from entry.",
-      "sourceUrl": "https://www.gov.kg/ru/npa/s/4495",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "lebanon",
-      "name": "Lebanon",
-      "countryCodes": [
-        "LB"
-      ],
-      "entryType": "visa_on_arrival",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only. The official limit is 1 month.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -741,21 +651,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "mayotte",
-      "name": "Mayotte",
-      "countryCodes": [
-        "YT"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": null,
-      "conditionDetails": "Biometric passport only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "mexico",
       "name": "Mexico",
       "countryCodes": [
@@ -801,21 +696,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "mongolia",
-      "name": "Mongolia",
-      "countryCodes": [
-        "MN"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Documents proving the purpose of the trip are needed. Mongolia's consular site asks for an official invitation.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "montenegro",
       "name": "Montenegro",
       "countryCodes": [
@@ -828,51 +708,6 @@
       "condition": null,
       "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "mozambique",
-      "name": "Mozambique",
-      "countryCodes": [
-        "MZ"
-      ],
-      "entryType": "visa_on_arrival",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "namibia",
-      "name": "Namibia",
-      "countryCodes": [
-        "NA"
-      ],
-      "entryType": "visa_on_arrival",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 365,
-      "condition": "Period is a calendar year",
-      "conditionDetails": "The official rule is up to 90 days in a calendar year.",
-      "sourceUrl": "https://eservices.mhaiss.gov.na/form/FactSheetVisaRequirementstoNamibia.pdf",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "nepal",
-      "name": "Nepal",
-      "countryCodes": [
-        "NP"
-      ],
-      "entryType": "visa_on_arrival",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": "Limit is the visa you buy",
-      "conditionDetails": "Visas are sold for 15, 30 or 90 days, so the limit is the visa you buy.",
-      "sourceUrl": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
       "lastChecked": "2026-12-24"
     },
     {
@@ -977,21 +812,6 @@
       "windowDays": 180,
       "condition": null,
       "conditionDetails": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "rwanda",
-      "name": "Rwanda",
-      "countryCodes": [
-        "RW"
-      ],
-      "entryType": "visa_on_arrival",
-      "ruleType": "per_entry",
-      "daysAllowed": 30,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },
@@ -1101,21 +921,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "senegal",
-      "name": "Senegal",
-      "countryCodes": [
-        "SN"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": "A return ticket and a yellow fever certificate are needed.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "serbia",
       "name": "Serbia",
       "countryCodes": [
@@ -1176,21 +981,6 @@
       "lastChecked": "2026-12-24"
     },
     {
-      "id": "tajikistan",
-      "name": "Tajikistan",
-      "countryCodes": [
-        "TJ"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "per_entry",
-      "daysAllowed": 90,
-      "windowDays": null,
-      "condition": null,
-      "conditionDetails": null,
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
       "id": "thailand",
       "name": "Thailand",
       "countryCodes": [
@@ -1247,21 +1037,6 @@
       "windowDays": null,
       "condition": null,
       "conditionDetails": "Can be extended by 90 days.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "uzbekistan",
-      "name": "Uzbekistan",
-      "countryCodes": [
-        "UZ"
-      ],
-      "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
-      "condition": null,
-      "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
       "lastChecked": "2026-12-24"
     },

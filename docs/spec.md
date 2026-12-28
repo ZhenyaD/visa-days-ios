@@ -73,7 +73,9 @@ And a "Privacy policy" link is displayed under that text (Apple requires it insi
 And the list holds only countries/areas whose limit is confirmed by an official source (government or embassy website)  
 And the country details show, in this order: days allowed, days used, rule (days within a period or days per entry), condition (optional), official source link and "last checked" date. If an update fails, the app keeps using the last saved list.  
 And the condition is displayed only when it changes the number of days, the period or how often the user can enter (e.g. 2 land entries per year for Thailand), or when an online form or permit is needed before the trip (e.g. Malaysia). Other entry requirements, such as passport validity, are not displayed. It fits in one row  
-And Belarus, Iran and Russia are never in the list
+And the list is a selection, not every visa-free country: it is for digital nomads who combine places in Europe, the Middle East, Asia and the Americas on long trips, visa-free or with an electronic visa. The product owner decides which countries/areas are in it (the excluded ones are in `data/README.md`)  
+And the country picker explains this at the end of the list and when a search finds nothing: "Not every country is here. This is a selection for digital nomads, focused on places that are easy to combine on a long trip in Europe, the Middle East, Asia and the Americas. It is based on general feedback from travellers and is not a safety guarantee."  
+And the date of the last change to the list is displayed on the dashboard ("List updated 28 Dec 2026")
 
 ### AC 2 - Remove a country
 
@@ -121,7 +123,7 @@ And if the user has never allowed location, no current country is displayed, all
 
 Given the user has allowed location access  
 When the user's current country is not in the list of visa-free countries/areas  
-Then display the country name and the message "No confirmed visa-free limit for this country. Check the official rules."  
+Then display the country name and the message "This country is not in the app's list. Check the official rules."  
 And no number of days, progress bar or "must leave by" date is displayed for this country, and no notifications are sent about it  
 And the days spent there are not counted in any country/area  
 And the countries/areas the user tracks are still displayed and recalculated as usual
