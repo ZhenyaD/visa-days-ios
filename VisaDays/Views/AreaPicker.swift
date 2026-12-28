@@ -53,6 +53,8 @@ struct AreaPicker: View {
                 .padding(.bottom, 20)
             }
             .scrollDismissesKeyboard(.immediately)
+            // Starts every search at the top. Otherwise the page can stay blank after scrolling down.
+            .id(search)
         }
     }
 
