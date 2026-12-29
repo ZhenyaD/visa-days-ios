@@ -35,15 +35,8 @@ struct DaysLeftView: View {
                     }
                 }
 
-                if model.data.tracked.isEmpty {
-                    emptyState
-                } else if others.isEmpty {
-                    Text("Add countries to see your days there.")
-                        .foregroundStyle(Theme.mute)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 24)
-                        .topLine()
-                }
+                // While "Track Montenegro" is on the page, it is the only main button.
+                if model.data.tracked.isEmpty, current == nil { emptyState }
             }
             .plainRow()
 
@@ -128,7 +121,9 @@ struct DaysLeftView: View {
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("No countries yet").font(.title2)
+            if model.data.presence == nil {
+                Text("No countries yet").font(.title2)
+            }
             Button("Add countries") { open(.addCountries) }
                 .buttonStyle(MainButtonStyle())
         }

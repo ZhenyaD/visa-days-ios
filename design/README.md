@@ -25,6 +25,7 @@ Build these from the spec:
 | Navigation | The prototype has two text tabs and a white plus. Use three icons without text (Days left, Trips, Past trips) in a dark glass bar, and a round dark glass plus next to it. Each icon needs a VoiceOver label |
 | Past trips | The prototype shows them in a card at the bottom of the dashboard. They have their own page, with a short text under the title. The "Add past trip" button is there only while the page is empty |
 | Page titles | The prototype has none on the dashboard. Every page has one, with a small gray help text under it (see "Navigation" in the spec) |
+| Empty pages | The prototype shows a title and a text on them. Follow the "empty page" text in the spec: one main button |
 | Long names | "Saint Vincent and the Grenadines" is cut on the dashboard and in Trips. Let it wrap |
 
 ## Data fields

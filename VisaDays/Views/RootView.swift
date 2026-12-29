@@ -49,6 +49,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @State private var tab = Tab.daysLeft
     @State private var sheet: Sheet?
+    @AppStorage(PastTripsHint.closedKey) private var isPastTripsHintClosed = false
     @Namespace private var selection
 
     var body: some View {
@@ -75,6 +76,10 @@ struct RootView: View {
             .foregroundStyle(Theme.ink)
             .presentationBackground(Theme.card)
             .presentationCornerRadius(28)
+        }
+        // Deleting the only past trip later does not bring the card back.
+        .onChange(of: model.data.past.isEmpty, initial: true) { _, isEmpty in
+            if !isEmpty { isPastTripsHintClosed = true }
         }
         .task(id: model.notice?.id) {
             guard model.notice != nil else { return }
