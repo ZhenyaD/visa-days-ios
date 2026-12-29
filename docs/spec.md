@@ -41,6 +41,8 @@ Each page has a small gray help text under the title, two rows at most:
 
 The app is empty after installation: no countries and no trips. The user allows location, adds countries and adds past trips to see the actual number of days.
 
+An empty page has one main button and no extra text: "Add trip" on Trips and "Add past trip" on Past trips. On Days left it is "Track [country]" when the current country is known and in the list, otherwise "Add countries". "No countries yet" is displayed only while the current country is not known.
+
 ---
 
 # User stories
@@ -93,7 +95,7 @@ Then the number of days used is calculated from the dates
 And visa-free days are recalculated on the dashboard and in future trips  
 And past trips are on their own page, so that they do not distract from the number of days left  
 And a past trip cannot end after today and is not checked against the limit  
-And adding past trips, including days already spent in the current country, is the user's responsibility. The help text on the Past trips page says to add them once. The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. The app does not block anything
+And adding past trips, including days already spent in the current country, is the user's responsibility. The help text on the Past trips page says to add them once. The dashboard shows a "Travelled recently?" card that leads to this page, until the first past trip is added or the user closes the card. After that, the card never comes back. The app does not block anything
 
 ### AC 4 - Push notifications
 

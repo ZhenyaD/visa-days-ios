@@ -26,12 +26,9 @@ struct TripsView: View {
             }
 
             if trips.isEmpty {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("No trips yet").font(.title2)
-                    Button("Add trip") { open(.trip(TripForm(kind: .future))) }
-                        .buttonStyle(MainButtonStyle())
-                }
-                .plainRow()
+                Button("Add trip") { open(.trip(TripForm(kind: .future))) }
+                    .buttonStyle(MainButtonStyle())
+                    .plainRow()
             }
         }
         .plainList()

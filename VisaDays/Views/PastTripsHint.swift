@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Points new users to the Past trips page. It goes away after the first past trip, or when closed.
+/// Points new users to the Past trips page. It goes away for good after the first past trip, or when closed.
 struct PastTripsHint: View {
+    static let closedKey = "pastTripsHintClosed"
+
     let showPastTrips: () -> Void
 
     @Environment(AppModel.self) private var model
-    @AppStorage("pastTripsHintClosed") private var isClosed = false
+    @AppStorage(closedKey) private var isClosed = false
 
     var body: some View {
         if !isClosed, model.data.past.isEmpty, !model.data.tracked.isEmpty {
