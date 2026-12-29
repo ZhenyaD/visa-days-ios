@@ -236,11 +236,12 @@ A day spent in two countries/areas counts in both.
 
 ## Rule 4 - Current stay in future trips
 
-When future trips are checked, the current stay is assumed to last until the next planned trip starts, but never past the last legal day.
+When future trips are checked, the current stay is assumed to last until the next planned trip starts, but never past the last legal day. If the user is still there after that trip should have started, the stay is counted until today, so later trips lose one day for each extra day.
 
 **Example:**
 - The user is in Serbia since 9 Oct 2026, and the next trip starts on 4 Jan 2027. The Serbian stay is counted until 4 Jan 2027, which is 88 days.
 - A trip to Serbia from 3 Mar 2027 to 9 Mar 2027 has 2 days available, so it is 5 days over the limit.
+- The user is in Montenegro since 1 Jan 2027 and has saved Serbia from 17 Mar 2027, Moldova from 25 Apr 2027 and Montenegro from 26 May to 8 Jun 2027 (14 days, all of them available). If the user stays in Montenegro until 31 Mar 2027 instead, the saved trip to Montenegro is 14 days over the limit.
 
 ## Rule 5 - Electronic visa
 

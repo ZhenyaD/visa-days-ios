@@ -241,7 +241,9 @@ public struct Ledger: Sendable {
     private func projectedStay(_ stay: CurrentStay?, with trips: [Trip]) -> Trip? {
         guard let area = currentArea, let stay else { return nil }
         let active = trips.first { $0.areaID == area.id && $0.from <= today && $0.to >= today }
-        let next = trips.map(\.from).filter { $0 >= today }.min()
+        // The user should have left already, so each extra day counts only once it has come.
+        let isLate = trips.contains { $0.areaID != area.id && $0.from < today && $0.to >= today }
+        let next = isLate ? nil : trips.map(\.from).filter { $0 >= today }.min()
         let until = active?.to ?? next ?? today
         return Trip(areaID: area.id, from: stay.start, to: max(today, min(until, stay.leaveBy)))
     }
