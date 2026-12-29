@@ -229,4 +229,31 @@ struct TripTests {
         #expect(state.currentStay == nil)
         #expect(state.check(TripDraft(budva))?.allowed == 90)
     }
+
+    /// Checks a saved trip again on every day of a stay in Montenegro that began on 01 Jan 2027.
+    /// The stay only grows through location checks. The trip itself is never edited.
+    private func checks(of saved: Trip, among trips: [Trip], from first: String, to last: String) throws -> [TripCheck] {
+        var presence = here("ME", since: "01 Jan 2027")
+        return try (day(first).number...day(last).number).map { number in
+            let today = Day(number: number)
+            presence = Presence.recording(countryCode: "ME", on: today, after: presence, in: appList).presence
+            let state = Ledger(today: today, list: appList, past: [], trips: trips + [saved], presence: presence)
+            return try #require(state.check(TripDraft(saved)))
+        }
+    }
+
+    @Test func aReturnAfterALongAbsenceStillFitsWhenAllDaysAreUsed() throws {
+        let away = [trip("serbia", "31 Mar 2027", "23 Jun 2027"), trip("moldova", "23 Jun 2027", "10 Sep 2027")]
+        let back = trip("montenegro", "10 Sep 2027", "08 Dec 2027")
+        let results = try checks(of: back, among: away, from: "16 Mar 2027", to: "31 Mar 2027")
+        #expect(results.allSatisfy { $0.length == 90 && $0.allowed == 90 && $0.over == 0 })
+    }
+
+    @Test func aSavedTripGoesOverWhenTheCurrentStayGetsLonger() throws {
+        let away = [trip("serbia", "17 Mar 2027", "25 Apr 2027"), trip("moldova", "25 Apr 2027", "25 May 2027")]
+        let back = trip("montenegro", "26 May 2027", "08 Jun 2027")
+        let results = try checks(of: back, among: away, from: "16 Mar 2027", to: "31 Mar 2027")
+        // It fits until the planned departure. Then every extra day takes one day from it.
+        #expect(results.map(\.over) == [0] + Array(0...14))
+    }
 }
