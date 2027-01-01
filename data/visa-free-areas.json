@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "passport": "UA",
   "passportName": "Ukrainian passport for travel abroad (biometric)",
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2027-01-01",
   "areas": [
     {
       "id": "schengen",
@@ -48,7 +48,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only. All countries share one 90-day allowance. Monaco, San Marino and Vatican City are counted here because they have open borders with the Schengen Area.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "albania",
@@ -63,7 +63,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "andorra",
@@ -78,7 +78,7 @@
       "condition": "Also uses Schengen days",
       "conditionDetails": "Biometric passport only. Reached through Spain or France, so the trip there also uses Schengen days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "antigua-and-barbuda",
@@ -93,7 +93,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "argentina",
@@ -108,7 +108,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "armenia",
@@ -123,7 +123,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "barbados",
@@ -138,7 +138,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "bonaire",
@@ -153,7 +153,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "bosnia-and-herzegovina",
@@ -168,7 +168,7 @@
       "condition": "Period is 2 calendar months",
       "conditionDetails": "The official rule is 30 days within 2 months from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "brazil",
@@ -198,7 +198,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "costa-rica",
@@ -213,7 +213,7 @@
       "condition": null,
       "conditionDetails": "Passport must be valid for 3 months after the planned departure.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "cyprus",
@@ -228,7 +228,7 @@
       "condition": "Counted apart from Schengen",
       "conditionDetails": "Biometric passport only. Not in the Schengen Area as of the last check, so its days are counted separately.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "dominica",
@@ -243,7 +243,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "dominican-republic",
@@ -258,7 +258,7 @@
       "condition": null,
       "conditionDetails": "A tourist card is needed, issued online or on arrival.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "ecuador",
@@ -273,7 +273,7 @@
       "condition": null,
       "conditionDetails": "Can be extended by 90 days within one year of the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "egypt",
@@ -288,7 +288,7 @@
       "condition": null,
       "conditionDetails": "Tourism only. An e-visa is also available. A free permit issued at Sharm El Sheikh airport covers South Sinai only, up to 14 days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "el-salvador",
@@ -303,7 +303,7 @@
       "condition": null,
       "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "fiji",
@@ -318,7 +318,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "french-guiana",
@@ -333,7 +333,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "french-polynesia",
@@ -348,7 +348,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "georgia",
@@ -363,7 +363,7 @@
       "condition": null,
       "conditionDetails": "Set by Georgian law (Government Resolution 255, amended by Resolution 98 of 2 April 2025). Ukraine's foreign ministry still lists a shorter limit of 90 days in 180.",
       "sourceUrl": "https://matsne.gov.ge/ka/document/view/6463219",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "grenada",
@@ -378,7 +378,7 @@
       "condition": null,
       "conditionDetails": "Passport must be valid for at least 6 months from entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "guadeloupe",
@@ -393,7 +393,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "hong-kong",
@@ -408,7 +408,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "india",
@@ -423,7 +423,7 @@
       "condition": "Re-entry doesn't add days",
       "conditionDetails": "The 30-day e-visa runs from the first entry, so leaving and returning on the same visa does not restart it.",
       "sourceUrl": "https://indianvisaonline.gov.in/evisa/tvoa.html",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "indonesia",
@@ -438,7 +438,7 @@
       "condition": null,
       "conditionDetails": "Can be extended once by 30 days. Passport must be valid for at least 6 months.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "ireland",
@@ -468,7 +468,7 @@
       "condition": "ETA-IL permit needed",
       "conditionDetails": "The online ETA-IL permit is needed before travel.",
       "sourceUrl": "https://zakon.rada.gov.ua/cgi-bin/laws/main.cgi?nreg=376_042",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "jamaica",
@@ -483,7 +483,7 @@
       "condition": null,
       "conditionDetails": "Tourism and cultural exchange only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "kuwait",
@@ -498,7 +498,7 @@
       "condition": null,
       "conditionDetails": "Tourism only. Also issued on arrival at Kuwait airport.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "macau",
@@ -513,7 +513,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "malaysia",
@@ -528,7 +528,7 @@
       "condition": "Online arrival card needed",
       "conditionDetails": "The online Malaysia Digital Arrival Card is needed before arrival. Passport must be valid for more than 6 months.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "maldives",
@@ -558,7 +558,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "martinique",
@@ -573,7 +573,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "mauritius",
@@ -588,7 +588,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "mexico",
@@ -603,7 +603,7 @@
       "condition": "Online permit needed",
       "conditionDetails": "Tourism or business. The online permit must be approved before travel.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "micronesia",
@@ -618,7 +618,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "moldova",
@@ -633,7 +633,7 @@
       "condition": null,
       "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "montenegro",
@@ -648,7 +648,7 @@
       "condition": null,
       "conditionDetails": "The 180 days run from the first entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "new-caledonia",
@@ -663,7 +663,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "north-macedonia",
@@ -678,7 +678,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "oman",
@@ -693,7 +693,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://www.fm.gov.om/en/entry-visa/",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "panama",
@@ -708,7 +708,7 @@
       "condition": null,
       "conditionDetails": "Tourism and other unpaid visits only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "paraguay",
@@ -723,7 +723,7 @@
       "condition": "Period is 6 calendar months",
       "conditionDetails": "The official rule is 90 days within 6 months from entry.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "peru",
@@ -738,7 +738,7 @@
       "condition": null,
       "conditionDetails": "Passport must be valid for at least 6 months from entry. Up to 183 days with documents proving a tourist trip.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "qatar",
@@ -753,7 +753,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "reunion",
@@ -768,7 +768,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saint-barthelemy",
@@ -783,7 +783,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saint-kitts-and-nevis",
@@ -798,7 +798,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saint-martin",
@@ -813,7 +813,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saint-pierre-and-miquelon",
@@ -828,7 +828,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saint-vincent-and-the-grenadines",
@@ -843,7 +843,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "saudi-arabia",
@@ -858,7 +858,7 @@
       "condition": null,
       "conditionDetails": "The e-visa is valid for one year and allows 90 days in total.",
       "sourceUrl": "https://visa.visitsaudi.com/",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "serbia",
@@ -873,7 +873,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "seychelles",
@@ -888,7 +888,7 @@
       "condition": null,
       "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "sint-maarten",
@@ -903,7 +903,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "sri-lanka",
@@ -918,7 +918,7 @@
       "condition": null,
       "conditionDetails": "Can be extended in Colombo by 2 months.",
       "sourceUrl": "https://abudhabi.embassy.gov.lk/consular-services/tourist-visa-to-sri-lanka/",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "thailand",
@@ -933,7 +933,7 @@
       "condition": "2 land entries per year",
       "conditionDetails": "Tourism only. Visa-free entry by land is generally limited to two times per calendar year.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "turkey",
@@ -948,7 +948,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "united-arab-emirates",
@@ -963,7 +963,7 @@
       "condition": null,
       "conditionDetails": null,
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "uruguay",
@@ -978,7 +978,7 @@
       "condition": null,
       "conditionDetails": "Can be extended by 90 days.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "vanuatu",
@@ -993,7 +993,7 @@
       "condition": null,
       "conditionDetails": "Tourism only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "vietnam",
@@ -1008,7 +1008,7 @@
       "condition": "Leave before e-visa expires",
       "conditionDetails": "The e-visa is valid for up to 90 days, so the stay must end before it expires.",
       "sourceUrl": "https://vietnam.travel/index.php/plan-your-trip/visa-requirements",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "wallis-and-futuna",
@@ -1023,7 +1023,7 @@
       "condition": null,
       "conditionDetails": "Biometric passport only.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     }
   ]
 }
