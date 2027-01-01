@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "passport": "UA",
   "passportName": "Ukrainian passport for travel abroad (biometric)",
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2027-01-01",
   "areas": [
     {
       "id": "afghanistan",
@@ -28,9 +28,9 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180, an unofficial source lists 30 days per stay. The shorter limit is used here.",
+      "condition": "Official sources disagree. Ukraine's foreign ministry lists 90 days in 180, Aruba's official tourism site lists a standard stay of 30 days. The shorter limit is used here.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "bahamas",
@@ -58,7 +58,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "bangladesh",
@@ -72,7 +72,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "benin",
@@ -86,7 +86,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "bhutan",
@@ -142,7 +142,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "cape-verde",
@@ -156,7 +156,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "chad",
@@ -184,7 +184,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "cook-islands",
@@ -212,7 +212,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "cuba",
@@ -238,9 +238,9 @@
       "ruleType": "per_entry",
       "daysAllowed": 30,
       "windowDays": null,
-      "condition": "Sources disagree. Ukraine's foreign ministry lists 90 days in 180, an unofficial source lists 30 days per stay. The shorter limit is used here.",
+      "condition": "Official sources disagree. Ukraine's foreign ministry lists 90 days in 180, Curaçao's official tourism site lists 30 days in a row and 90 days per 365 days. The shorter limit is used here.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "dr-congo",
@@ -254,7 +254,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "djibouti",
@@ -268,7 +268,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "ethiopia",
@@ -282,7 +282,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "faroe-islands",
@@ -310,7 +310,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "ghana",
@@ -324,7 +324,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "greenland",
@@ -380,7 +380,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "kenya",
@@ -422,7 +422,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "libya",
@@ -450,7 +450,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "malawi",
@@ -478,7 +478,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "myanmar",
@@ -492,7 +492,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "nicaragua",
@@ -506,7 +506,7 @@
       "windowDays": null,
       "condition": "Sources disagree. Ukraine's foreign ministry lists it as visa-free for tourism, an unofficial source says an e-visa is needed.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "nigeria",
@@ -520,7 +520,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "pakistan",
@@ -548,7 +548,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "papua-new-guinea",
@@ -576,7 +576,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "sierra-leone",
@@ -604,7 +604,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "somalia",
@@ -646,7 +646,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "suriname",
@@ -702,7 +702,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "togo",
@@ -716,7 +716,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "tonga",
@@ -730,7 +730,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "tuvalu",
@@ -744,7 +744,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "uganda",
@@ -758,7 +758,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "zambia",
@@ -772,7 +772,7 @@
       "windowDays": 365,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source. The same source says no visa is needed.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "zimbabwe",
@@ -786,7 +786,7 @@
       "windowDays": null,
       "condition": "Official source confirms entry this way, but the number of days comes from an unofficial source.",
       "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2027-01-01"
     }
   ]
 }
