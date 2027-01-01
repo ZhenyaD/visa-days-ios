@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "passport": "UA",
   "passportName": "Ukrainian passport for travel abroad (biometric)",
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "areas": [
     {
       "id": "schengen",
@@ -897,12 +897,12 @@
         "SX"
       ],
       "entryType": "visa_free",
-      "ruleType": "rolling_window",
-      "daysAllowed": 90,
-      "windowDays": 180,
+      "ruleType": "per_entry",
+      "daysAllowed": 30,
+      "windowDays": null,
       "condition": null,
-      "conditionDetails": "Biometric passport only.",
-      "sourceUrl": "https://mfa.gov.ua/consul/podorozhnim/krayini-svitu-poperedzhennya-ta-poradi-rezhim-vyizdu",
+      "conditionDetails": "Biometric passport only. Set by the island's tourist bureau: 30 days in a row for general tourists. Ukraine's foreign ministry lists 90 days in 180.",
+      "sourceUrl": "https://www.vacationstmaarten.com/plan-your-vacation/travel-tips/passports-immigration-and-customs/",
       "lastChecked": "2027-01-01"
     },
     {
